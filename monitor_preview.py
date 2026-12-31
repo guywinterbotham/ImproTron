@@ -33,6 +33,8 @@ class SmartOverlayLabel(QLabel):
         self.is_player_mode = False             # Used to branch rendering to use both the team and player name
         self.background_file = ""               # location of the background media
         self.movie = None                       # Instantiated dynamically to allow full garbage collection
+        self._movie_size = QSize()              # Size of the movie before any scaling
+        self._source_pixmap = None              # The image before any scaling, so that it can be fitted again
         self._single_loop = single_loop         # Enables an additional event handler to stop the movie after one run
         self._current_buffer = None             # Used for animated content from a drag and drop
 
@@ -78,9 +80,17 @@ class SmartOverlayLabel(QLabel):
         # Instantly update active movie bounds if running
         if self.movie and self.movie.isValid():
             self.movie.setScaledSize(self._calculate_movie_size())
+        else:
+            self._fit_source_pixmap()
 
-        # Trigger a paintEvent to recalculate static images
         self.update()
+
+    # Scale the image to the label, stretching it if needed
+    def _fit_source_pixmap(self):
+        if self._source_pixmap is not None:
+            self.setPixmap(self._source_pixmap.scaled(self.size(),
+                                                      self._get_aspect_ratio_mode(),
+                                                      Qt.TransformationMode.SmoothTransformation))
 
     # Clear the display
     def blackout(self):
@@ -122,20 +132,8 @@ class SmartOverlayLabel(QLabel):
             logger.warning("Smart Overlay Set Background: No Background")
             return
 
-        # Scaling and Display
-        if self.stretch:
-            # Stretch to fill the label
-            scaled_pixmap = QPixmap.fromImage(image.scaled(self.size(),
-                                                              Qt.IgnoreAspectRatio,
-                                                              Qt.SmoothTransformation))
-        else:
-            # Scale maintaining aspect ratio
-            scaled_pixmap = QPixmap.fromImage(image.scaled(self.size(),
-                                                              Qt.KeepAspectRatio,
-                                                              Qt.SmoothTransformation))
-
-        self.setPixmap(scaled_pixmap)
-
+        self._source_pixmap = QPixmap.fromImage(image)
+        self._fit_source_pixmap()
         self.update()
 
     # Set the background to an image, stretching if needed
@@ -145,21 +143,11 @@ class SmartOverlayLabel(QLabel):
             logger.warning("Smart Overlay set to pixmap: No Background")
             return
 
-        # Scaling and Display
-        if pixmap != None:
-            if self.stretch:
-                # Stretch to fill
-                self.setPixmap(pixmap.scaled(self.size(),
-                                Qt.IgnoreAspectRatio,
-                                Qt.SmoothTransformation))
-            else:
-                self.setPixmap(pixmap.scaled(self.size(),
-                                Qt.KeepAspectRatio,
-                                Qt.SmoothTransformation))
-
+        self._source_pixmap = QPixmap(pixmap)
+        self._fit_source_pixmap()
         self.update()
 
-    # The game feature needs the background stretched by default
+    # The game feature needs the background stretched by default. With fill off, it follows Auto Fit instead.
     def set_text_overlay(
         self,
         background_path: str,
@@ -167,11 +155,13 @@ class SmartOverlayLabel(QLabel):
         font: QFont,
         scale: float,
         color: QColor = QColor(Qt.GlobalColor.white),
+        fill: bool = True,
     ):
         self._clear_asset()
 
         # Standard single-line game title display mode.
-        self.stretch = self._always_stretch = True
+        if fill:
+            self.stretch = self._always_stretch = True
         self.is_player_mode = False
         self.overlay_text = overlay_text.strip() if overlay_text else ""
         self.overlay_font = QFont(font)
@@ -221,6 +211,7 @@ class SmartOverlayLabel(QLabel):
 
         # Force initial frame decode and connect repaints
         self.movie.jumpToFrame(0)
+        self._movie_size = self.movie.currentPixmap().size()
         self.movie.frameChanged.connect(self._trigger_movie_repaint)
 
         # Calculate initial scale and play
@@ -269,6 +260,7 @@ class SmartOverlayLabel(QLabel):
                 if is_animated:
                     self.movie = temp_movie
                     self.movie.jumpToFrame(0)
+                    self._movie_size = self.movie.currentPixmap().size()
                     self.movie.frameChanged.connect(self._trigger_movie_repaint)
                     if self._single_loop:
                         self.movie.frameChanged.connect(self._handle_single_loop)
@@ -289,13 +281,8 @@ class SmartOverlayLabel(QLabel):
                 self._clear_asset()
                 return
 
-            target_size = self.size()
-            aspect_mode = Qt.AspectRatioMode.IgnoreAspectRatio if self.stretch else Qt.AspectRatioMode.KeepAspectRatio
-
-            scaled_pixmap = QPixmap.fromImage(
-                new_image.scaled(target_size, aspect_mode, Qt.TransformationMode.SmoothTransformation)
-            )
-            self.setPixmap(scaled_pixmap)
+            self._source_pixmap = QPixmap.fromImage(new_image)
+            self._fit_source_pixmap()
 
     # Clears the display and releases all video/image memory buffers explicitly.
     def _clear_asset(self):
@@ -310,6 +297,8 @@ class SmartOverlayLabel(QLabel):
 
         # Explicitly clear internal C++ pixmap allocations
         self.clear()
+        self._source_pixmap = None
+        self._movie_size = QSize()
 
         # An overlay may have stretched its background, so go back to the operator's choice
         self._always_stretch = False
@@ -417,13 +406,8 @@ class SmartOverlayLabel(QLabel):
             if self.stretch:  # Unified variable
                 return target_size
 
-            orig_size = self.movie.currentPixmap().size()
-            if not orig_size.isValid() or orig_size.isEmpty():
-                self.movie.jumpToFrame(0)
-                orig_size = self.movie.currentPixmap().size()
-
-            if orig_size.isValid() and not orig_size.isEmpty():
-                return orig_size.scaled(target_size, Qt.AspectRatioMode.KeepAspectRatio)
+            if not self._movie_size.isEmpty():
+                return self._movie_size.scaled(target_size, Qt.AspectRatioMode.KeepAspectRatio)
 
             return target_size
 
@@ -442,17 +426,9 @@ class SmartOverlayLabel(QLabel):
             self.movie.setScaledSize(self._calculate_movie_size())
             return
 
-        # 2. Handle static background files
-        if getattr(self, "background_file", None):
-            pixmap = QPixmap(self.background_file)
-            if not pixmap.isNull():
-                self.setPixmap(
-                    pixmap.scaled(
-                        self.size(),
-                        self._get_aspect_ratio_mode(),
-                        Qt.TransformationMode.SmoothTransformation,
-                    )
-                )
+        # 2. Handle static images
+        if hasattr(self, "_source_pixmap"):
+            self._fit_source_pixmap()
 
     def paintEvent(self, event):
             painter = QPainter(self)
@@ -479,7 +455,8 @@ class SmartOverlayLabel(QLabel):
                 # Draw directly from currentPixmap to avoid heap churn
                 current_pix = self.movie.currentPixmap()
                 if not current_pix.isNull():
-                    target_rect = self._get_target_rect(current_pix.size())
+                    # A frame can still have the shape it had before Auto Fit changed
+                    target_rect = self._get_target_rect(self._movie_size)
                     painter.drawPixmap(target_rect, current_pix)
 
             elif self.pixmap() and not self.pixmap().isNull():

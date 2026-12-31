@@ -299,21 +299,11 @@ class ThingzFeature(QObject):
 
     @Slot()
     def thingz_move_down(self):
-        thingRow = self.ui.thingzListLW.currentRow()
-        if thingRow < 0:
-            return
-        thing = self.ui.thingzListLW.takeItem(thingRow)
-        self.ui.thingzListLW.insertItem(thingRow+1,thing)
-        self.ui.thingzListLW.setCurrentRow(thingRow+1)
+        utilities.move_current_item(self.ui.thingzListLW, 1)
 
     @Slot()
     def thingz_move_up(self):
-        thingRow = self.ui.thingzListLW.currentRow()
-        if thingRow < 0:
-            return
-        thing = self.ui.thingzListLW.takeItem(thingRow)
-        self.ui.thingzListLW.insertItem(thingRow-1,thing)
-        self.ui.thingzListLW.setCurrentRow(thingRow-1)
+        utilities.move_current_item(self.ui.thingzListLW, -1)
 
     @Slot()
     def remove_thing_from_list(self):

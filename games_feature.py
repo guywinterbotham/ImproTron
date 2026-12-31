@@ -233,21 +233,11 @@ class GamesFeature(QObject):
 
     @Slot()
     def move_game_up(self):
-        game_row = self.ui.gamesLW.currentRow()
-        if game_row < 0:
-            return
-        game = self.ui.gamesLW.takeItem(game_row)
-        self.ui.gamesLW.insertItem(game_row-1,game)
-        self.ui.gamesLW.setCurrentRow(game_row-1)
+        utilities.move_current_item(self.ui.gamesLW, -1)
 
     @Slot()
     def move_game_down(self):
-        game_row = self.ui.gamesLW.currentRow()
-        if game_row < 0:
-            return
-        game = self.ui.gamesLW.takeItem(game_row)
-        self.ui.gamesLW.insertItem(game_row+1,game)
-        self.ui.gamesLW.setCurrentRow(game_row+1)
+        utilities.move_current_item(self.ui.gamesLW, 1)
 
     @Slot()
     def pick_game_text_color(self):
@@ -300,9 +290,12 @@ class GamesFeature(QObject):
 
     @Slot()
     def show_game_main(self):
-        game_row = self.ui.gamesLW.currentRow()
-        text = self.ui.gamesLW.currentItem().text() if game_row >= 0 else "No game selected"
+        current_game = self.ui.gamesLW.currentItem()
+        if current_game is None:
+            self.ui.imagePreviewMain.blackout() # Blanks the audience's screen too
+            return
 
+        text = current_game.text()
         font = self.ui.gameTextFontCB.currentFont()
         slider = self.ui.gameTextSLD.value()
         self._settings.set_game_text_size(slider)
@@ -314,9 +307,12 @@ class GamesFeature(QObject):
 
     @Slot()
     def show_game_aux(self):
-        game_row = self.ui.gamesLW.currentRow()
-        text = self.ui.gamesLW.currentItem().text() if game_row >= 0 else "No game selected"
+        current_game = self.ui.gamesLW.currentItem()
+        if current_game is None:
+            self.ui.imagePreviewAuxiliary.blackout() # Blanks the audience's screen too
+            return
 
+        text = current_game.text()
         font = self.ui.gameTextFontCB.currentFont()
         slider = self.ui.gameTextSLD.value()
         self._settings.set_game_text_size(slider)

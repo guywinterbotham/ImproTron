@@ -209,6 +209,7 @@ class ImproTron(QMainWindow):
 
     # Dynamically handles showing game text over either a static image
     # or an animated GIF on the main/auxiliary display windows.
+    # The background follows Auto Fit instead of filling the screen if fill is off.
     def show_overlay_text(
         self,
         background_path: str,
@@ -216,6 +217,7 @@ class ImproTron(QMainWindow):
         font: QFont,
         scale: float,
         textColor: QColor = QColor(Qt.GlobalColor.white),
+        fill: bool = True,
     ):
         self.blackout()
         if not background_path or not QFileInfo.exists(background_path):
@@ -228,6 +230,7 @@ class ImproTron(QMainWindow):
             font=font,
             scale=scale,
             color=textColor,
+            fill=fill,
         )
         self.ui.stackedWidget.setCurrentWidget(self.ui.displayText)
 
@@ -544,7 +547,7 @@ class SoundFX(QObject):
         # Simple extension check against your database
         if ext in self.media_file_database.sfx_supported():
             self.sfx_button.setIcon(QIcon())
-            self.sfx_button.setText(new_SoundFX.baseName())
+            self.sfx_button.setText(new_SoundFX.completeBaseName().replace("&", "&&")) # A single & would be hidden
             self.soundFX.setSource(QUrl.fromLocalFile(new_SoundFX.absoluteFilePath()))
             self.sfx_button.setEnabled(True)
         else:

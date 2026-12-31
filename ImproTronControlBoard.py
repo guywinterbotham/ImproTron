@@ -619,21 +619,11 @@ class ImproTronControlBoard(QWidget):
 
     @Slot()
     def slideMoveUp(self):
-        slideRow = self.ui.slideListLW.currentRow()
-        if slideRow < 0:
-            return
-        thing = self.ui.slideListLW.takeItem(slideRow)
-        self.ui.slideListLW.insertItem(slideRow-1,thing)
-        self.ui.slideListLW.setCurrentRow(slideRow-1)
+        utilities.move_current_item(self.ui.slideListLW, -1)
 
     @Slot()
     def slideMoveDown(self):
-        slideRow = self.ui.slideListLW.currentRow()
-        if slideRow < 0:
-            return
-        thing = self.ui.slideListLW.takeItem(slideRow)
-        self.ui.slideListLW.insertItem(slideRow+1,thing)
-        self.ui.slideListLW.setCurrentRow(slideRow+1)
+        utilities.move_current_item(self.ui.slideListLW, 1)
 
     @Slot()
     def removeSlidefromList(self):
@@ -688,8 +678,7 @@ class ImproTronControlBoard(QWidget):
             if reply == QMessageBox.No:
                 return
 
-        self.ui.slideListLW.clear()
-
+        # The current slides are replaced once a file has been read
         file_name = QFileDialog.getOpenFileName(self.ui, "Load Slideshow",
                                     self._settings.get_config_dir(),
                                     "Slide Shows (*.ssh)")
@@ -863,7 +852,7 @@ class ImproTronControlBoard(QWidget):
         self.paused = False
 
         self.ui.slideListLW.setCurrentRow(self.currentSlide)
-        self.mainDisplay.blackout() # removes and text colors
+        self.main_preview.blackout() # Blanks the screen and its preview
 
         # A short delay to allow the timer to tigger and the the length to be determined by the media type to be shown
         self.slideShowTimer.setInterval(1000)
@@ -938,11 +927,7 @@ class ImproTronControlBoard(QWidget):
     def nextWham(self):
         image = self.slideLoaderThread.getSlide()
         if image:
-            if self.ui.stretchMainCB.isChecked():
-                self.main_preview.setPixmap(QPixmap.fromImage(image.scaled(self.main_preview.size())))
-            else:
-                self.main_preview.setPixmap(QPixmap.fromImage(image.scaledToHeight(self.main_preview.size().height())))
-
+            self.main_preview.set_background_image(image)
             self.mainDisplay.show_image(image)
 
         self.whams -= 1
@@ -1227,14 +1212,18 @@ class ImproTronControlBoard(QWidget):
         )
         button_box.accepted.connect(dialog.accept)
         button_box.button(QDialogButtonBox.StandardButton.RestoreDefaults).clicked.connect(
-            lambda: dialog.done(QDialogButtonBox.StandardButton.RestoreDefaults)
+            lambda: dialog.done(QDialogButtonBox.StandardButton.RestoreDefaults.value)
         )
         layout.addWidget(button_box)
 
         # Handle modal return states smoothly
         result = dialog.exec()
-        if result == QDialogButtonBox.StandardButton.RestoreDefaults:
-            self._settings.restore_defaults()
+        if result == QDialogButtonBox.StandardButton.RestoreDefaults.value:
+            reply = QMessageBox.question(self.ui, 'Restore Defaults',
+                        'Are you sure you want to clear all saved settings? The defaults show the next time ImproTron starts.',
+                        QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if reply == QMessageBox.Yes:
+                self._settings.restore_defaults()
 
     # Camera Slots
     @Slot(QCameraDevice)

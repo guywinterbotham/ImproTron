@@ -117,6 +117,14 @@ def prevent_audio_freeze(audio_output):
     connection = audio_output.volumeChanged.connect(lambda _: None)
     audio_output.volumeChanged.disconnect(connection)
 
+# Move the current item of a list up (-1) or down (1). It stays selected, and at either end it stays where it is.
+def move_current_item(list_widget, step):
+    row = list_widget.currentRow()
+    if row < 0 or not 0 <= row + step < list_widget.count():
+        return
+    list_widget.insertItem(row + step, list_widget.takeItem(row))
+    list_widget.setCurrentRow(row + step)
+
 # Utility encapsulating the ui code to find widgets by name
 def findWidget(ui, type, widgetName):
     return ui.findChild(type, widgetName)

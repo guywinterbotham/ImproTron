@@ -455,21 +455,11 @@ class RosterFeature(QObject):
 
     @Slot()
     def move_player_down(self):
-        player_row = self.ui.rosterLW.currentRow()
-        if player_row < 0:
-            return
-        player = self.ui.rosterLW.takeItem(player_row)
-        self.ui.rosterLW.insertItem(player_row+1,player)
-        self.ui.rosterLW.setCurrentRow(player_row+1)
+        utilities.move_current_item(self.ui.rosterLW, 1)
 
     @Slot()
     def move_player_up(self):
-        player_row = self.ui.rosterLW.currentRow()
-        if player_row < 0:
-            return
-        player = self.ui.rosterLW.takeItem(player_row)
-        self.ui.rosterLW.insertItem(player_row-1,player)
-        self.ui.rosterLW.setCurrentRow(player_row-1)
+        utilities.move_current_item(self.ui.rosterLW, -1)
 
     @Slot()
     def remove_selected_players(self):

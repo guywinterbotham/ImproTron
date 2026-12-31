@@ -741,14 +741,16 @@ class MediaFeatures(QObject):
             overlay_text = self.ui.mediaSearchOverlayLE.text(),
             font = self.ui.mediaSearchtOverlayFB.currentFont() ,
             scale = self.ui.mediaSearchtOverlayColorSLD.value(),
-            color = self._overlay_color)
+            color = self._overlay_color,
+            fill = False)
 
         self.mainDisplay.show_overlay_text(
             background_path = self.ui.mediaFileNameLBL.text(),
             overlay_text = self.ui.mediaSearchOverlayLE.text(),
             font = self.ui.mediaSearchtOverlayFB.currentFont() ,
             scale = self.ui.mediaSearchtOverlayColorSLD.value(),
-            textColor = self._overlay_color)
+            textColor = self._overlay_color,
+            fill = False)
 
     @Slot()
     def search_to_aux_show(self):
@@ -757,14 +759,16 @@ class MediaFeatures(QObject):
             overlay_text = self.ui.mediaSearchOverlayLE.text(),
             font = self.ui.mediaSearchtOverlayFB.currentFont() ,
             scale = self.ui.mediaSearchtOverlayColorSLD.value(),
-            color = self._overlay_color)
+            color = self._overlay_color,
+            fill = False)
 
         self.auxiliaryDisplay.show_overlay_text(
             background_path = self.ui.mediaFileNameLBL.text(),
             overlay_text = self.ui.mediaSearchOverlayLE.text(),
             font = self.ui.mediaSearchtOverlayFB.currentFont() ,
             scale = self.ui.mediaSearchtOverlayColorSLD.value(),
-            textColor = self._overlay_color)
+            textColor = self._overlay_color,
+            fill = False)
 
     @Slot()
     def search_sounds(self):
@@ -1048,21 +1052,11 @@ class MediaFeatures(QObject):
 
     @Slot()
     def sound_move_up(self):
-        sound_row = self.ui.soundQueueLW.currentRow()
-        if sound_row < 0:
-            return
-        sound = self.ui.soundQueueLW.takeItem(sound_row)
-        self.ui.soundQueueLW.insertItem(sound_row-1,sound)
-        self.ui.soundQueueLW.setCurrentRow(sound_row-1)
+        utilities.move_current_item(self.ui.soundQueueLW, -1)
 
     @Slot()
     def sound_move_down(self):
-        sound_row = self.ui.soundQueueLW.currentRow()
-        if sound_row < 0:
-            return
-        sound = self.ui.soundQueueLW.takeItem(sound_row)
-        self.ui.soundQueueLW.insertItem(sound_row+1,sound)
-        self.ui.soundQueueLW.setCurrentRow(sound_row+1)
+        utilities.move_current_item(self.ui.soundQueueLW, 1)
 
     @Slot()
     def sound_add_to_list(self):
@@ -1335,8 +1329,7 @@ class MediaFeatures(QObject):
             # Fallback: Use the file name without extension
             url = self.music_player.source()
             if not url.isEmpty():
-                file_name = QFileInfo(url.url()).fileName()
-                title = QFileInfo(file_name).baseName()
+                title = QFileInfo(url.toLocalFile()).completeBaseName()
             else:
                 title = "Unknown Title"
 
