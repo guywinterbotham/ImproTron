@@ -110,6 +110,13 @@ def open_csv(file_name):
         text = data.decode('cp1252', errors='replace')
     return io.StringIO(text, newline='')
 
+# Call this on each new QAudioOutput. When a sound first stops, Qt's audio thread disconnects from the output, and
+# PySide has to look something up in Python. If Python is changing the volume at that moment, each waits for the
+# other and the app freezes. PySide only does that lookup once, so disconnecting here gets it out of the way.
+def prevent_audio_freeze(audio_output):
+    connection = audio_output.volumeChanged.connect(lambda _: None)
+    audio_output.volumeChanged.disconnect(connection)
+
 # Utility encapsulating the ui code to find widgets by name
 def findWidget(ui, type, widgetName):
     return ui.findChild(type, widgetName)

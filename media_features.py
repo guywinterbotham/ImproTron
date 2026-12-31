@@ -69,6 +69,7 @@ class MediaFeatures(QObject):
         # Audio Player
         self.music_player = QMediaPlayer(self)
         self.music_audio = QAudioOutput(self)
+        utilities.prevent_audio_freeze(self.music_audio)
         self.music_player.setAudioOutput(self.music_audio)
 
         # Seek waiting for its track to load, held as (source, position in ms)
@@ -118,6 +119,10 @@ class MediaFeatures(QObject):
         self.current_track_index = -1
         self.playback_queue = []
         self.is_queue_mode = False  # The gatekeeper flag, signals if a queue or single track is playing.
+        self._unplayable = set()    # Queued files that failed to load, so that they are skipped
+
+        # Whether the last sound picked was in the queue or the search results, which is what Play uses
+        self._queue_picked_last = False
 
         # Sound Pallette Setup
         self.sfx_buttons = [] # empty array
@@ -195,6 +200,15 @@ class MediaFeatures(QObject):
         self.ui.soundSearchResultsLV.doubleClicked.connect(self.sound_play)
         self.ui.soundQueueLW.itemDoubleClicked.connect(self.sound_play)
         self.ui.soundPlayPB.clicked.connect(self.sound_play)
+
+        # Play uses the list that a sound was last picked from. The row also moves while a queue plays, which
+        # doesn't count as picking, so only follow it when the operator is using the arrow keys there.
+        self.ui.soundQueueLW.itemClicked.connect(lambda _: self._set_queue_picked_last(True))
+        self.ui.soundQueueLW.currentRowChanged.connect(
+            lambda _: self._set_queue_picked_last(self._queue_picked_last or self.ui.soundQueueLW.hasFocus()))
+        self.ui.soundSearchResultsLV.clicked.connect(lambda _: self._set_queue_picked_last(False))
+        self.ui.soundSearchResultsLV.selectionModel().currentChanged.connect(
+            lambda current, _: self._set_queue_picked_last(self._queue_picked_last and not current.isValid()))
         self.ui.soundPausePB.clicked.connect(self.music_pause)
         self.ui.soundStopPB.clicked.connect(self.music_stop)
         self.ui.soundFadePB.clicked.connect(self.music_fade)
@@ -399,16 +413,13 @@ class MediaFeatures(QObject):
         else:
             logging.warning("Find Media: file matching {tags} not found")
 
-    # Helper function that loads a file name for OSC and from a UI selection
-    def read_queue(self,fileName):
+    # Helper function that loads a file name for OSC and from a UI selection. Returns whether it was loaded.
+    def read_queue(self, fileName) -> bool:
 
         file = QFile(fileName)
         if not file.open(QIODevice.ReadOnly):
             logger.error(f"Music Player Error: {fileName} does not exist")
-            return
-
-        info = QFileInfo(fileName)
-        self.ui.soundFileNameLBL.setText(info.completeBaseName())
+            return False
 
         raw_data = file.readAll()
         file.close()
@@ -417,31 +428,36 @@ class MediaFeatures(QObject):
         doc = QJsonDocument.fromJson(raw_data)
         if doc.isNull():
             logger.error(f"Invalid JSON format for music queue {fileName}.")
-            return
+            return False
 
         # toVariant() converts the JSON directly to a Python dict or list
         sound_data = doc.toVariant()
 
-        if isinstance(sound_data, dict):
-            self.ui.soundQueueLW.clear()
+        if not isinstance(sound_data, dict):
+            logger.error(f"{fileName} is not a music queue.")
+            return False
 
-            # We sort the keys (sound0, sound1, etc.) to ensure the
-            # queue loads in the correct numerical order.
-            for key in sorted(sound_data.keys(), key=lambda x: int(''.join(filter(str.isdigit, x)) or 0)):
-                path = sound_data[key]
-                if path:
-                    file_info = QFileInfo(path)
+        self.ui.soundFileNameLBL.setText(QFileInfo(fileName).completeBaseName())
+        self.ui.soundQueueLW.clear()
 
-                    # Create standard item with the filename as the text
-                    item = QListWidgetItem(file_info.fileName(), self.ui.soundQueueLW)
+        # We sort the keys (sound0, sound1, etc.) to ensure the
+        # queue loads in the correct numerical order.
+        for key in sorted(sound_data.keys(), key=lambda x: int(''.join(filter(str.isdigit, x)) or 0)):
+            path = sound_data[key]
+            if path:
+                file_info = QFileInfo(path)
 
-                    # STORE the data: Attach the QFileInfo object to the item
-                    item.setData(Qt.UserRole, file_info)
+                # Create standard item with the filename as the text
+                item = QListWidgetItem(file_info.fileName(), self.ui.soundQueueLW)
 
-                    # STYLE the item: Set the font size
-                    font = item.font()
-                    font.setPointSize(12)
-                    item.setFont(font)
+                # STORE the data: Attach the QFileInfo object to the item
+                item.setData(Qt.UserRole, file_info)
+
+                # STYLE the item: Set the font size
+                font = item.font()
+                font.setPointSize(12)
+                item.setFont(font)
+        return True
 
     # Media Management Slots
     @Slot()
@@ -457,6 +473,10 @@ class MediaFeatures(QObject):
     # Music Player Controls
     @Slot()
     def music_play(self):
+        # Playing during a fade means the music is wanted after all
+        if self._fade_animation.state() == QVariantAnimation.State.Running:
+            self.reset_fade_and_restore_volume()
+
         if self.music_player.playbackState() == QMediaPlayer.PausedState:
             self.music_player.play()
             return
@@ -512,7 +532,8 @@ class MediaFeatures(QObject):
     # Otherwise, start the 'Play All' sequence.
     @Slot()
     def handle_play_list_request(self):
-        self.is_queue_mode = True
+        self._set_queue_mode(True)
+        self._unplayable.clear()
         # Check if Shuffle (Random Play) is enabled
         if self.ui.shuffleCB.isChecked():
             self.shuffle_playlist_widget()
@@ -524,6 +545,12 @@ class MediaFeatures(QObject):
         # Start from the first track
         self.current_track_index = 0
         self.play_current_index()
+
+    # Loop repeats a single track in the player, but repeats a queue by going back to its first track.
+    def _set_queue_mode(self, enabled: bool):
+        self.is_queue_mode = enabled
+        loop_track = self.ui.loopPlayerPB.isChecked() and not enabled
+        self.music_player.setLoops(QMediaPlayer.Infinite if loop_track else QMediaPlayer.Once)
 
     # Physically randomizes the QListWidget using only Qt components.
     def shuffle_playlist_widget(self):
@@ -545,9 +572,17 @@ class MediaFeatures(QObject):
     def _on_status_changed(self, status):
         self._apply_pending_seek()
 
-        if status == QMediaPlayer.MediaStatus.EndOfMedia and self.is_queue_mode == True:
+        if not self.is_queue_mode:
+            return
+
+        if status == QMediaPlayer.MediaStatus.EndOfMedia:
             self.current_track_index += 1
             self.play_current_index()
+        elif status == QMediaPlayer.MediaStatus.InvalidMedia and 0 <= self.current_track_index < len(self.playback_queue):
+            song_path = self.playback_queue[self.current_track_index]
+            if self.music_player.source() == QUrl.fromLocalFile(song_path):
+                self._unplayable.add(song_path)
+                self.play_current_index()
 
     # Tracks load in the background and can't seek until that finishes. Playing has to wait too,
     # because a play request made while loading starts the track from the beginning.
@@ -573,15 +608,27 @@ class MediaFeatures(QObject):
         latest = max(0, self.music_player.duration() - 500)
         self.music_player.setPosition(min(position, latest))
 
-    # Stops the music, including a track still waiting to load
+    # Stops the music, including a track still waiting to load and any fade, which would otherwise
+    # go on to stop whatever is played next
     def _stop_music(self):
-        self._pending_seek = None
         self.music_player.stop()
+        self.reset_fade_and_restore_volume()
 
     # Uses the music player for background music.
     def play_current_index(self):
-        if 0 <= self.current_track_index < len(self.playback_queue):
+        # Skip files that are missing or won't load. Each is tried once, so a queue with nothing to play ends.
+        for _ in range(len(self.playback_queue)):
+            if self.current_track_index >= len(self.playback_queue):
+                if not self.ui.loopPlayerPB.isChecked():
+                    break
+                self.current_track_index = 0
+
             song_path = self.playback_queue[self.current_track_index]
+            if song_path in self._unplayable or not QFileInfo.exists(song_path):
+                logger.warning(f"Skipping a queued sound that can't be played: {song_path}")
+                self.current_track_index += 1
+                continue
+
             self.ui.soundQueueLW.setCurrentRow(self.current_track_index)
 
             # Stop active fade and restore volume
@@ -589,10 +636,9 @@ class MediaFeatures(QObject):
 
             self.music_player.setSource(QUrl.fromLocalFile(song_path))
             self.music_player.play()
-        else:
-            logging.debug("Playlist finished")
-            if self.ui.loopPlayerPB.isChecked():
-                self.start_playlist_playback()
+            return
+
+        logging.debug("Playlist finished")
 
     # Responds to an OSC command to play a playlist
     @Slot(float, str)
@@ -605,8 +651,9 @@ class MediaFeatures(QObject):
         config_dir = QDir(self._settings.get_config_dir())
         full_path = config_dir.filePath(play_list)
 
-        self.read_queue(full_path)
-        self.handle_play_list_request()
+        # Leave whatever is playing alone if the name is wrong
+        if self.read_queue(full_path):
+            self.handle_play_list_request()
 
     # Responds to an OSC command to show media on a monitor
     @Slot(str, str)
@@ -621,7 +668,7 @@ class MediaFeatures(QObject):
             return # Stop execution if the monitor is invalid
 
         # Check for missing tags
-        if len(tags) == 0:
+        if not tags.strip():
             logging.warning("OSC Show Media: missing search tags")
             return
 
@@ -763,7 +810,7 @@ class MediaFeatures(QObject):
             file = soundFile.absoluteFilePath()
 
             # Leave the queue, or its next track would start when this one ends
-            self.is_queue_mode = False
+            self._set_queue_mode(False)
 
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
@@ -790,7 +837,7 @@ class MediaFeatures(QObject):
             file = soundFile.absoluteFilePath()
 
             # Leave the queue, or its next track would start when this one ends
-            self.is_queue_mode = False
+            self._set_queue_mode(False)
 
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
@@ -824,7 +871,7 @@ class MediaFeatures(QObject):
             file = soundFile.absoluteFilePath()
 
             # Leave the queue, or its next track would start when this one ends
-            self.is_queue_mode = False
+            self._set_queue_mode(False)
 
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
@@ -843,7 +890,7 @@ class MediaFeatures(QObject):
         if self.music_player.playbackState() != QMediaPlayer.PlaybackState.PlayingState:
             return
 
-        self.is_queue_mode = False # Requesting a fade implies the player should not advance if playing a queue
+        self._set_queue_mode(False) # Requesting a fade implies the player should not advance if playing a queue
 
         # 2. Setup Animation
         fade_duration_ms = max(100, int(fade_time_s * 1000))
@@ -872,9 +919,6 @@ class MediaFeatures(QObject):
     def _finalize_music_stop(self):
         """Called when the animation finishes reaching 0.0"""
         self._stop_music()
-        # Optional: Reset volume to a default for the next track
-        vol = self.ui.soundVolumeSL.value() / self.ui.soundVolumeSL.maximum()
-        self.music_player.audioOutput().setVolume(vol)
         logging.debug("Music fade complete. Player stopped.")
 
     # Responds to an OSC command to play an audio file
@@ -920,6 +964,9 @@ class MediaFeatures(QObject):
                 self.active_sound_effects.remove(sfx)
             sfx.deleteLater()
 
+    def _set_queue_picked_last(self, picked: bool):
+        self._queue_picked_last = picked
+
     # Play a sound which can be triggered form a button or double clicking elements in a list.
     # Handle starting sound effects when in SFX Mode.
     @Slot()
@@ -948,10 +995,10 @@ class MediaFeatures(QObject):
         # 3. Fallback for QPushButton click (reads active selection from LV or Queue)
         else:
             idx = self.ui.soundSearchResultsLV.currentIndex()
-            if idx.isValid():
+            item = self.ui.soundQueueLW.currentItem()
+            if idx.isValid() and not (self._queue_picked_last and item):
                 file_path = idx.data(Qt.ItemDataRole.UserRole)
-            elif self.ui.soundQueueLW.currentItem():
-                item = self.ui.soundQueueLW.currentItem()
+            elif item:
                 file_info = item.data(Qt.ItemDataRole.UserRole)
                 file_path = file_info.absoluteFilePath() if isinstance(file_info, QFileInfo) else file_info
 
@@ -977,7 +1024,7 @@ class MediaFeatures(QObject):
 
         # Standard Track Mode Branch: Single-source QMediaPlayer
         else:
-            self.is_queue_mode = False
+            self._set_queue_mode(False)
             self.reset_fade_and_restore_volume()
 
             self.music_player.setSource(QUrl.fromLocalFile(file_path))
@@ -993,12 +1040,11 @@ class MediaFeatures(QObject):
     # Provide a single loop control for all media player use cases, visable at all time on the mini player
     @Slot()
     def loop_media(self):
-        if self.ui.loopPlayerPB.isChecked():
-            self.music_player.setLoops(QMediaPlayer.Infinite)
-        else:
-            self.music_player.setLoops(QMediaPlayer.Once)
-            if self.music_player.isPlaying():
-                self._stop_music()
+        self._set_queue_mode(self.is_queue_mode)
+
+        # A queue plays on to its last track instead
+        if not self.ui.loopPlayerPB.isChecked() and not self.is_queue_mode and self.music_player.isPlaying():
+            self._stop_music()
 
     @Slot()
     def sound_move_up(self):

@@ -155,7 +155,11 @@ class MediaFileRegistry:
                 for row in range(self.media_model.rowCount())
             ]
 
-        search_tokens = set(re.split(r'[_+\-.\s]+', tags.lower()))
+        # Drop the blanks left by leading and trailing separators
+        search_tokens = set(filter(None, re.split(r'[_+\-.\s]+', tags.lower())))
+        if not search_tokens:
+            return []
+
         results = []
 
         for row in range(self.media_model.rowCount()):

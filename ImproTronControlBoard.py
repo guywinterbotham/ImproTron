@@ -53,6 +53,7 @@ class ImproTronControlBoard(QWidget):
         # --- THEATER PIPELINE (Videos, Promos, Webcams) ---
         self.videoPlayer = QMediaPlayer()
         self.videoAudioOutput = QAudioOutput()
+        utilities.prevent_audio_freeze(self.videoAudioOutput)
         self.videoPlayer.setAudioOutput(self.videoAudioOutput)
         logger.info("Media player and audio output initialized.")
 
@@ -725,12 +726,11 @@ class ImproTronControlBoard(QWidget):
     # Promos specific behaviour
     # Scans the promos directory and populates the list widget with all
     # supported image and animation formats.
-    def loadPromosSlides(self):
+    # keep_if_none leaves the list alone if the directory is empty or can't be reached, such as during a cloud sync.
+    def loadPromosSlides(self, keep_if_none=False):
         _promosDirectory = self._settings.get_promos_directory()
         if not _promosDirectory:
             return
-
-        self.ui.slideListLW.clear()
 
         all_supported = self.media_features.get_all_supported_slide_types()
 
@@ -741,7 +741,11 @@ class ImproTronControlBoard(QWidget):
             QDir.Name | QDir.IgnoreCase
         )
 
+        if keep_if_none and not promo_files:
+            return
+
         # Populate the list
+        self.ui.slideListLW.clear()
         for file_info in promo_files:
             item = QListWidgetItem(file_info.fileName(), self.ui.slideListLW)
             item.setData(Qt.UserRole, file_info)
@@ -791,72 +795,66 @@ class ImproTronControlBoard(QWidget):
     # Slots for handling the Slide Show Player
     @Slot()
     def nextSlide(self):
-        # Force the media player to stop just in case there is video play back occuring
+        # Start the next cycle, picking up any changes to the promos directory
+        if self.currentSlide >= self.ui.slideListLW.count():
+            self.currentSlide = 0
+        if self.promosMode and self.currentSlide == 0:
+            self.loadPromosSlides(keep_if_none=True)
+
+        if self.ui.slideListLW.count() > 0:
+            self.showSlideAt(self.currentSlide)
+        else:
+            self.stopSlideVideo()
+            self.slideShowTimer.setInterval(self._settings.get_slideshow_delay()*1000)
+            logging.warning("Missing Slides")
+
+    # Force the media player to stop just in case there is video play back occuring
+    def stopSlideVideo(self):
         self.videoPlayer.stop()
         self.videoPlayer.setSource(QUrl())  # Crucial: Unloads buffers & releases file locks
+
+    # Show a slide for its full time, then carry on from there if the slide show is playing
+    def showSlideAt(self, row):
+        self.stopSlideVideo()
 
         # Have a default timeout. This will get overridden for videos.
         self.slideShowTimer.setInterval(self._settings.get_slideshow_delay()*1000)
 
-        # Resample the promos directory once the current cycle is done
-        if self.promosMode and self.currentSlide == 0:
-            self.loadPromosSlides()
+        self.ui.slideListLW.setCurrentRow(row)
+        self.currentSlide = row + 1 # The slide to show next
 
-        # Progress the slide show if there are now slides to show in the list
-        slideCount = self.ui.slideListLW.count()
-        if slideCount > 0:
-            self.currentSlide = self.currentSlide % slideCount
-            self.ui.slideListLW.setCurrentRow(self.currentSlide)
+        # Determine the file type so as to correcty set the timeout to the default or video length
+        file_name = self.ui.slideListLW.item(row).data(Qt.UserRole).absoluteFilePath()
 
-            # Determine the file type so as to correcty set the timeout to the default or video length
-            # 1. Get the QFileInfo object from the UserRole
-            file_info = self.ui.slideListLW.currentItem().data(Qt.UserRole)
+        if self.media_features.isAnimatedGIF(file_name) or self.media_features.isImage(file_name):
+            self.showSlideMain()
+        elif self.media_features.isVideo(file_name):
+            self.videoPlayer.setSource(QUrl(file_name))
+            self.videoPlayer.setVideoOutput(self.mainDisplay.showVideo())
+            self.videoPlayer.setPosition(0)
 
-            # 2. Get the path string from the QFileInfo object
-            if file_info:
-                file_name = file_info.absoluteFilePath()
+            # This is an attempt to handle a situation where a slide show has one video
+            # The media player loads the same video with the same length and so never triggers
+            # an event to change the duration for the slide show.
+            if self.last_media_duration > 0:
+                self.slideShowTimer.setInterval(self.last_media_duration)
 
-            if self.media_features.isAnimatedGIF(file_name) or self.media_features.isImage(file_name):
-                self.showSlideMain()
-            elif self.media_features.isVideo(file_name):
-                self.videoPlayer.setSource(QUrl(file_name))
-                self.videoPlayer.setVideoOutput(self.mainDisplay.showVideo())
-                self.videoPlayer.setPosition(0)
-
-                # This is an attempt to handle a situation where a slide show has one video
-                # The media player loads the same video with the same length and so never triggers
-                # an event to change the duration for the slide show.
-                if self.last_media_duration > 0:
-                    self.slideShowTimer.setInterval(self.last_media_duration)
-
-                self.videoPlayer.play()
-
-            else:
-                logging.warning(f"Unsupported Media Type: {file_name}")
-
-            self.currentSlide += 1 # Move onto the next slide
-
+            self.videoPlayer.play()
         else:
-            self.currentSlide = 0
-            logging.warning(f"Missing Slides: {self.currentSlide}")
+            logging.warning(f"Unsupported Media Type: {file_name}")
 
     @Slot()
     def slideShowRestart(self):
-        slideCount = self.ui.slideListLW.count()
-        if slideCount > 0:
-            self.currentSlide = 0
-            self.ui.slideListLW.setCurrentRow(self.currentSlide)
-            self.showSlideMain()
+        if self.ui.slideListLW.count() > 0:
+            self.showSlideAt(0)
 
+    # Goes back from the first slide to the last, as playing goes on from the last to the first
     @Slot()
     def slideShowBack(self):
         slideCount = self.ui.slideListLW.count()
-        if slideCount > 1:
-            self.currentSlide -= 1
-            self.ui.slideListLW.setCurrentRow(self.currentSlide)
-            self.showSlideMain()
-        else:
-            self.currentSlide = 1
+        if slideCount > 0:
+            showing = max(0, self.currentSlide - 1)
+            self.showSlideAt((showing - 1) % slideCount)
 
     @Slot()
     def slideShowPlay(self):
@@ -898,9 +896,7 @@ class ImproTronControlBoard(QWidget):
     def slideShowSkip(self):
         slideCount = self.ui.slideListLW.count()
         if slideCount > 0:
-            self.currentSlide = slideCount-1
-            self.ui.slideListLW.setCurrentRow(self.currentSlide)
-            self.showSlideMain()
+            self.showSlideAt(slideCount-1)
 
     # Countdown timer controls
     @Slot()
@@ -1095,6 +1091,10 @@ class ImproTronControlBoard(QWidget):
     # but does so when playing commences. If the slide timer is active this slot changes the interval to match
     @Slot(int)
     def updateDuration(self, duration):
+        # Unloading a video reports no duration, which would cut short the next one if it is slow to open
+        if duration <= 0:
+            return
+
         self.last_media_duration = duration + 100 # Add a little buffer
         if self.slideShowTimer.isActive():
             logger.debug(f"Changing Video Length {duration}")

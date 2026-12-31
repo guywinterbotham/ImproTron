@@ -29,11 +29,7 @@ class CountdownTimer(QLCDNumber):
 
     def start(self, time, redTime):
         if not self.countdownTimer.isActive():
-            self.countdownTime.setHMS(time.hour(), time.minute(), time.second())
-            self.startingTime.setHMS(time.hour(), time.minute(), time.second())
-            self.redTime.setHMS(redTime.hour(), redTime.minute(), redTime.second())
-            self.resetColor()
-
+            self.reset(time, redTime)
             self.countdownTimer.start(1000)
 
     def pause(self):
@@ -42,12 +38,13 @@ class CountdownTimer(QLCDNumber):
         else:
             self.countdownTimer.start(1000)
 
+    # Go back to the full time. A running timer keeps running, and a paused one stays paused.
     def reset(self, time, redTime):
-        if self.countdownTimer.isActive():
-            self.countdownTime.setHMS(time.hour(), time.minute(), time.second())
-            self.startingTime.setHMS(time.hour(), time.minute(), time.second())
-            self.redTime.setHMS(redTime.hour(), redTime.minute(), redTime.second())
-            self.resetColor()
+        self.countdownTime.setHMS(time.hour(), time.minute(), time.second())
+        self.startingTime.setHMS(time.hour(), time.minute(), time.second())
+        self.redTime.setHMS(redTime.hour(), redTime.minute(), redTime.second())
+        self.resetColor()
+        self.display(self.countdownTime.toString("hh:mm:ss"))
 
     @Slot()
     def countdown(self):

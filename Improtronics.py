@@ -467,7 +467,7 @@ class HotButtonHandler(QObject):
     @Slot()
     def selectImage(self):
         fileName = self.media_features.select_image_file()
-        if fileName != None:
+        if fileName: # Empty if the operator cancelled
             self.hot_button_image_file.setText(fileName)
 
 # SoundFX Palette Management. This class handles loading of a saved queue and converting
