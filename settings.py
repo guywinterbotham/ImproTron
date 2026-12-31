@@ -124,7 +124,9 @@ class Settings:
 
     # Game frame text color and image persistence
     def get_game_text_color(self):
-        return self._get('gameTextColor')
+        # Earlier versions could save an unusable color when the color picker was cancelled
+        color = self._get('gameTextColor')
+        return color if isinstance(color, QColor) and color.isValid() else self.DEFAULTS['gameTextColor']
 
     def set_game_text_color(self, color):
         self._set('gameTextColor', color)

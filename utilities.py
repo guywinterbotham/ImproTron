@@ -1,4 +1,5 @@
 # utilities.py
+import io
 from PySide6.QtGui import QColor
 from PySide6.QtCore import Qt
 
@@ -98,6 +99,16 @@ def team_font(color):
         return QColor(Qt.GlobalColor.white)
 
     return QColor(Qt.GlobalColor.black)
+
+# Open a CSV file for reading. Excel's plain CSV format isn't UTF-8, so fall back to the Windows encoding it uses.
+def open_csv(file_name):
+    with open(file_name, 'rb') as csv_file:
+        data = csv_file.read()
+    try:
+        text = data.decode('utf-8-sig')
+    except UnicodeDecodeError:
+        text = data.decode('cp1252', errors='replace')
+    return io.StringIO(text, newline='')
 
 # Utility encapsulating the ui code to find widgets by name
 def findWidget(ui, type, widgetName):

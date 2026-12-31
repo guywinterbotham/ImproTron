@@ -154,11 +154,9 @@ class TextFeature(QObject):
 
         self.set_preset_colors() # Update the presets in case one was changed while picking a color
 
-        if self.right_text_color.isValid():
+        if color.isValid(): # Not valid if the operator cancelled
             self.left_text_color = color
             self.ui.leftTextColorPB.setStyleSheet(utilities.style_sheet(self.left_text_color))
-        else:
-            logger.error("Invalid color on left text color selection")
 
     @Slot()
     def pick_right_text_color(self):
@@ -166,11 +164,9 @@ class TextFeature(QObject):
 
         self.set_preset_colors() # Update the presets in case one was changed while picking a color
 
-        if self.right_text_color.isValid():
+        if color.isValid(): # Not valid if the operator cancelled
             self.right_text_color = color
             self.ui.rightTextColorPB.setStyleSheet(utilities.style_sheet(self.right_text_color))
-        else:
-            logger.error("Invalid color on right text color selection")
 
     @Slot()
     def show_left_text_main(self):

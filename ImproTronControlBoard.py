@@ -280,7 +280,7 @@ class ImproTronControlBoard(QWidget):
         self.ui.secsPerWhamCB.addItems(['0.5', '1.0', '1.5', '2.0'])
         self.ui.whammyPB.clicked.connect(self.startWhamming)
         self.whammyTimer = QTimer()
-        self.whammyRandomizer = QRandomGenerator()
+        self.whammyRandomizer = QRandomGenerator.global_() # Seeded differently on every launch
         self.whams = 0
         self.whammyTimer.timeout.connect(self.nextWham)
 
@@ -309,9 +309,14 @@ class ImproTronControlBoard(QWidget):
 
         self.ui.loadVideoPB.clicked.connect(self.getVideoFile)
 
+        # Anything that replaces a video on a screen also stops it, or its sound would carry on
+        for display in (self.mainDisplay, self.auxiliaryDisplay):
+            display.ui.stackedWidget.currentChanged.connect(lambda _, shown_on=display: self.stopHiddenVideo(shown_on))
+
         # OSC Support
         _osc_port = self._settings.get_osc_port()
         self.ui.oscPortSB.setValue(_osc_port)
+        self._osc_buttons_down = set()
         self.oscServer = OSCServer(listen_port = _osc_port)
         logger.info(f"OSC Client/Server initialized on port {_osc_port}.")
         self.ui.oscPortSB.valueChanged.connect(self.oscPortChanged)
@@ -657,8 +662,8 @@ class ImproTronControlBoard(QWidget):
             self.ui.slideListLW.clear()
 
             # 3. Iterate through the dictionary items
-            # Sorting ensures that slides appear in the intended order (e.g., slide0, slide1)
-            for key in sorted(slideshow_data.keys()):
+            # Sort by number so that slide10 comes after slide9, not after slide1
+            for key in sorted(slideshow_data.keys(), key=lambda x: int(''.join(filter(str.isdigit, x)) or 0)):
                 path = slideshow_data[key]
                 if path:
                     file_info = QFileInfo(path)
@@ -1076,6 +1081,12 @@ class ImproTronControlBoard(QWidget):
         self.videoPlayer.stop()
         self.videoPlayer.setSource(QUrl())  # Crucial: Unloads buffers & releases file locks
 
+    # The video stays loaded so that Play can start it again
+    def stopHiddenVideo(self, display):
+        if (display.ui.stackedWidget.currentWidget() is not display.ui.displayVideo
+                and self.videoPlayer.videoOutput() is display.ui.videoPlayer):
+            self.videoPlayer.stop()
+
     def videoPlayer_handle_error(self, error, error_string):
         # Log the error
         logger.error(f"Media Player Error: {error} - {error_string}")
@@ -1312,8 +1323,15 @@ class ImproTronControlBoard(QWidget):
     @Slot(str)
     def onOSCServerButtonAction(self, buttonID):
         button = utilities.findWidget(self.ui, QPushButton, buttonID)
-        if button != None:
-            button.click()
+        if buttonID in self._osc_buttons_down:
+            logging.info(f"OSC QPushButton: {buttonID} ignored because its dialog is still open")
+        elif button != None:
+            # A button that opens a dialog doesn't return until the dialog is closed
+            self._osc_buttons_down.add(buttonID)
+            try:
+                button.click()
+            finally:
+                self._osc_buttons_down.discard(buttonID)
         else:
             logging.warning(f"OSC QPushButton: {buttonID} not found")
 

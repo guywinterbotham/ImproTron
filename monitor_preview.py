@@ -21,7 +21,9 @@ class SmartOverlayLabel(QLabel):
         self.stretch = stretch
 
         # Each of these variable should there value passed in or asserted at the start of each method
-        self.stretch = True                     # Most features will want to stretch what is being view to fit inside the full area
+        self.stretch = True                     # Whether what is showing now is stretched to fill the full area
+        self._auto_fit = True                   # The operator's choice, which applies to everything but overlays
+        self._always_stretch = False            # Set while showing an overlay, whose background always fills the area
         self.team_text = ""                     # Used only for the roster feature to hold the role of the player
         self.overlay_text = ""                  # Used for features needing a single line of overlay text but also a player name
         self.overlay_font = QFont()             # Font to be used
@@ -67,7 +69,8 @@ class SmartOverlayLabel(QLabel):
     # -------------------------------------------------------------------------
     def set_stretch(self, enable: bool):
         """Updates scaling state and triggers immediate recalculation."""
-        if self.stretch == enable:
+        self._auto_fit = enable
+        if self._always_stretch or self.stretch == enable:
             return
 
         self.stretch = enable
@@ -168,7 +171,7 @@ class SmartOverlayLabel(QLabel):
         self._clear_asset()
 
         # Standard single-line game title display mode.
-        self.stretch = True
+        self.stretch = self._always_stretch = True
         self.is_player_mode = False
         self.overlay_text = overlay_text.strip() if overlay_text else ""
         self.overlay_font = QFont(font)
@@ -191,7 +194,7 @@ class SmartOverlayLabel(QLabel):
         self._clear_asset()
 
         # Roster mode for displaying teams and players (with '/' splitting)
-        self.stretch = True
+        self.stretch = self._always_stretch = True
         self.is_player_mode = True
         self.overlay_text = player_name.strip() if player_name else ""
         self.team_text = team_name.strip() if team_name else ""
@@ -307,6 +310,10 @@ class SmartOverlayLabel(QLabel):
 
         # Explicitly clear internal C++ pixmap allocations
         self.clear()
+
+        # An overlay may have stretched its background, so go back to the operator's choice
+        self._always_stretch = False
+        self.stretch = self._auto_fit
 
         self.background_file = ""
         self.team_text = ""
@@ -548,6 +555,7 @@ class MonitorPreview(SmartOverlayLabel):
         self.setAcceptDrops(True)
         self.network_manager = shared_network_manager
         self.monitor = monitor
+        self.set_stretch(stretch)
         self.monitor.set_stretch(stretch)
 
         # Copy and set properties from placeholder configuration elements
@@ -693,9 +701,6 @@ class MonitorPreview(SmartOverlayLabel):
     # Remember the monitor stretch status
     @Slot(Qt.CheckState)
     def fit_to_width(self, check_state):
-        if check_state == Qt.Checked:
-            self.stretch = True
-            self.monitor.set_stretch(True)
-        else:
-            self.stretch = False
-            self.monitor.set_stretch(False)
+        enable = check_state == Qt.Checked
+        self.set_stretch(enable)
+        self.monitor.set_stretch(enable)

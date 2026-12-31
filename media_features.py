@@ -762,6 +762,9 @@ class MediaFeatures(QObject):
             soundFile = QFileInfo(sound)
             file = soundFile.absoluteFilePath()
 
+            # Leave the queue, or its next track would start when this one ends
+            self.is_queue_mode = False
+
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
 
@@ -785,6 +788,9 @@ class MediaFeatures(QObject):
             sound = foundSounds[0]
             soundFile = QFileInfo(sound)
             file = soundFile.absoluteFilePath()
+
+            # Leave the queue, or its next track would start when this one ends
+            self.is_queue_mode = False
 
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
@@ -816,6 +822,9 @@ class MediaFeatures(QObject):
 
             soundFile = QFileInfo(sound)
             file = soundFile.absoluteFilePath()
+
+            # Leave the queue, or its next track would start when this one ends
+            self.is_queue_mode = False
 
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
@@ -1311,7 +1320,7 @@ class MediaFeatures(QObject):
     def pick_overlay_text_color(self):
         color_selected = QColorDialog.getColor(parent=self.ui, title='Pick the overlay text color')
         self._settings.save_custom_colors()
-        if color_selected is not None:
+        if color_selected.isValid(): # Not valid if the operator cancelled
             self._overlay_color = color_selected
             self.ui.mediaSearchtOverlayColorPB.setStyleSheet(utilities.style_sheet(self._overlay_color))
             self.ui.mediaSearchPreviewLBL.set_text_overlay(

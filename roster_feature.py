@@ -497,7 +497,7 @@ class RosterFeature(QObject):
 
         if len(troupe_file) > 0:
             try:
-                with open(troupe_file, newline='', encoding='utf-8') as csv_file:
+                with utilities.open_csv(troupe_file) as csv_file:
                     reader = csv.reader(csv_file)
                     try:
                         next(reader)  # Skip header

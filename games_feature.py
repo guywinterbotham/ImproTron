@@ -6,6 +6,7 @@ from PySide6.QtCore import QObject, Slot, QItemSelection, Qt, QTimer, QFileInfo,
 from PySide6.QtGui import QStandardItem, QStandardItemModel
 from PySide6.QtWidgets import QApplication, QStyle, QFileDialog, QColorDialog, QListWidgetItem
 from monitor_preview import SmartOverlayLabel
+import utilities
 
 logger = logging.getLogger(__name__)
 
@@ -53,7 +54,7 @@ class GamesFeature(QObject):
         # Initialize background path and configure local control UI slider
         self._games_background_path = self._settings.get_game_background()
         self.ui.gameTextSLD.setValue(self._settings.get_game_text_size())
-        self._whammy_randomizer = QRandomGenerator()
+        self._whammy_randomizer = QRandomGenerator.global_() # Seeded differently on every launch
 
         # Load file asset to setup engine previews
         self.load_background_file(self._games_background_path)
@@ -136,7 +137,7 @@ class GamesFeature(QObject):
 
         if len(games_file) > 0:
             try:
-                with open(games_file, newline='', encoding='utf-8') as csv_file:
+                with utilities.open_csv(games_file) as csv_file:
                     reader = csv.reader(csv_file)
                     try:
                         next(reader)  # Skip header
@@ -252,7 +253,7 @@ class GamesFeature(QObject):
     def pick_game_text_color(self):
         color_selected = QColorDialog.getColor(parent=self.ui, title='Pick the game text color')
         self._settings.save_custom_colors()
-        if color_selected is not None:
+        if color_selected.isValid(): # Not valid if the operator cancelled
             self._game_color_selected = color_selected
             self._settings.set_game_text_color(color_selected)
             self.draw_games_slide(self.ui.gameBackgroundLBL)

@@ -1,6 +1,6 @@
 import logging
 import struct
-from PySide6.QtCore import QObject, Signal, Slot, QCoreApplication
+from PySide6.QtCore import QObject, Signal, Slot, QCoreApplication, Qt
 from PySide6.QtNetwork import QUdpSocket, QHostAddress
 
 logger = logging.getLogger(__name__)
@@ -31,6 +31,7 @@ class OSCServer(QObject):
     stopAllSFXSignal = Signal()
     fadeAction = Signal(float)
     seekAction = Signal(float, str)
+    _datagramReceived = Signal(bytes, str)  # (message, sender)
 
     def __init__(self, listen_host="127.0.0.1", listen_port=9000, parent=None):
         super().__init__(parent)
@@ -40,6 +41,9 @@ class OSCServer(QObject):
 
         # Connect signals
         self.socket.readyRead.connect(self._on_ready_read)
+        # Handle each message after the socket is done reading. Otherwise a button that opens a dialog
+        # would hold up every later message until the dialog is closed.
+        self._datagramReceived.connect(self._on_datagram, Qt.ConnectionType.QueuedConnection)
         QCoreApplication.instance().aboutToQuit.connect(self.disconnectOSCServer)
 
         self._bind_socket()
@@ -67,12 +71,15 @@ class OSCServer(QObject):
         while self.socket.hasPendingDatagrams():
             datagram, host, port = self.socket.readDatagram(self.socket.pendingDatagramSize())
             # --- FIX: Convert QByteArray to Python bytes ---
-            data_bytes = bytes(datagram)
-            try:
-                address, args = self._parse_osc_message(data_bytes)
-                self._dispatch_message(address, args)
-            except Exception as e:
-                logger.warning(f"OSCServer: Failed to parse OSC message from {host.toString()}:{port}: {e}")
+            self._datagramReceived.emit(bytes(datagram), f"{host.toString()}:{port}")
+
+    @Slot(bytes, str)
+    def _on_datagram(self, data_bytes, sender):
+        try:
+            address, args = self._parse_osc_message(data_bytes)
+            self._dispatch_message(address, args)
+        except Exception as e:
+            logger.warning(f"OSCServer: Failed to parse OSC message from {sender}: {e}")
 
     # ----------------------------------------------------------------------
     # Message parsing and routing

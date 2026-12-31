@@ -372,7 +372,8 @@ class ImproTron(QMainWindow):
 
     # Flip to the video player and return the widget to connect the video play to
     def showVideo(self):
-        self.blackout() # Reset and stop any playing assests
+        # Go straight to the video page. Leaving that page, even briefly, stops the video.
+        self.ui.textDisplay.blackout()
         self.ui.stackedWidget.setCurrentWidget(self.ui.displayVideo)
         return self.ui.videoPlayer
 
