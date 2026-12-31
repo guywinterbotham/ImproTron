@@ -1786,522 +1786,804 @@ Press Windows + . (period) to add emoji.</string>
        <attribute name="title">
         <string>Roster</string>
        </attribute>
-       <layout class="QHBoxLayout" name="rosterTabHL">
+       <layout class="QHBoxLayout" name="rosterTabHL" stretch="21,37,17,28">
+        <property name="spacing">
+         <number>8</number>
+        </property>
         <item>
-         <layout class="QVBoxLayout" name="troupeListVL">
-          <property name="sizeConstraint">
-           <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
+         <widget class="QGroupBox" name="rosterAddGB">
+          <property name="styleSheet">
+           <string notr="true">QGroupBox#rosterAddGB {font-size: 12pt; font-weight: bold; border: 1px solid palette(mid); border-radius: 6px; margin-top: 22px;}
+QGroupBox#rosterAddGB::title {subcontrol-origin: margin; left: 6px;}</string>
           </property>
-          <property name="rightMargin">
-           <number>0</number>
+          <property name="title">
+           <string>1  Add players</string>
           </property>
-          <item>
-           <widget class="QLabel" name="label">
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string>Troupe</string>
-            </property>
-            <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QListView" name="rosterTroupeLV">
-            <property name="toolTip">
-             <string>Click a name to add that player to the roster.</string>
-            </property>
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Maximum" vsizetype="Expanding">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>200</width>
-              <height>16777215</height>
-             </size>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <widget class="Line" name="rosterTroupeLN">
-          <property name="orientation">
-           <enum>Qt::Orientation::Vertical</enum>
-          </property>
+          <layout class="QVBoxLayout" name="rosterAddVL" stretch="0,1,0">
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="rosterAddHintLBL">
+             <property name="font">
+              <font>
+               <pointsize>10</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Click a name, or type a guest. Use / to start a new line.</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QListView" name="rosterTroupeLV">
+             <property name="toolTip">
+              <string>Click a name to add that player to the roster.</string>
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterAddHL" stretch="1,0">
+             <item>
+              <widget class="QLineEdit" name="addPlayerLE">
+               <property name="toolTip">
+                <string>Type a name and press Enter to add a guest player. Use / to start a new line.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="placeholderText">
+                <string>Guest name</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="addPlayerPB">
+               <property name="toolTip">
+                <string>Add the typed name to the roster.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Add</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
          </widget>
         </item>
         <item>
-         <layout class="QVBoxLayout" name="rosterListVL" stretch="0,0,0">
-          <property name="sizeConstraint">
-           <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
+         <widget class="QGroupBox" name="rosterAssignGB">
+          <property name="styleSheet">
+           <string notr="true">QGroupBox#rosterAssignGB {font-size: 12pt; font-weight: bold; border: 1px solid palette(mid); border-radius: 6px; margin-top: 22px;}
+QGroupBox#rosterAssignGB::title {subcontrol-origin: margin; left: 6px;}</string>
           </property>
-          <property name="rightMargin">
-           <number>0</number>
+          <property name="title">
+           <string>2  Assign teams</string>
           </property>
-          <item>
-           <widget class="QLabel" name="rosterRosterLBL">
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string>Roster: Use '/' in the name to force line breaks</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QListWidget" name="rosterLW">
-            <property name="toolTip">
-             <string>Players in the order they will be shown.
+          <layout class="QVBoxLayout" name="rosterListVL" stretch="0,0,0,1,0">
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="rosterAssignHintLBL">
+             <property name="font">
+              <font>
+               <pointsize>10</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Select players, then press a team or role</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterTeamsHL" stretch="1,1">
+             <item>
+              <widget class="QPushButton" name="rosterLeftPB">
+               <property name="toolTip">
+                <string>Put the selected players on the left team.
+This sets their color and background.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Left Team</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="rosterRightPB">
+               <property name="toolTip">
+                <string>Put the selected players on the right team.
+This sets their color and background.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Right Team</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterRolesHL" stretch="1,1">
+             <item>
+              <widget class="QPushButton" name="rosterDJPB">
+               <property name="toolTip">
+                <string>Make the selected player the DJ. Called after both teams.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: rgb(255, 255, 255);background-color: rgb(125, 39, 255)</string>
+               </property>
+               <property name="text">
+                <string>DJ</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="rosterOfficialPB">
+               <property name="toolTip">
+                <string>Make the selected player the Referee. Called last.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="styleSheet">
+                <string notr="true">color: rgb(255, 255, 255);background-color: rgb(0, 0, 0)</string>
+               </property>
+               <property name="text">
+                <string>Official</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QListWidget" name="rosterLW">
+             <property name="toolTip">
+              <string>Players in the order they will be shown.
 Double-click to edit a name. Use / to start a new line.</string>
-            </property>
-            <property name="selectionMode">
-             <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="rosterAddHL">
-            <property name="bottomMargin">
-             <number>10</number>
-            </property>
-            <item>
-             <widget class="QLineEdit" name="addPlayerLE">
-              <property name="toolTip">
-               <string>Type a name and press Enter to add a guest player. Use / to start a new line.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="placeholderText">
-               <string>Add player manually...</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="addPlayerPB">
-              <property name="toolTip">
-               <string>Add the typed name to the roster.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Add</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <layout class="QVBoxLayout" name="rosterOpsVL">
-          <property name="rightMargin">
-           <number>10</number>
-          </property>
-          <item>
-           <widget class="QPushButton" name="rosterLeftPB">
-            <property name="toolTip">
-             <string>Put the selected players on the left team.
-This sets their color and background.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string>Left Team</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="rosterRightPB">
-            <property name="toolTip">
-             <string>Put the selected players on the right team.
-This sets their color and background.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string>Right Team</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="rosterDJPB">
-            <property name="toolTip">
-             <string>Make the selected player the DJ. Called after both teams.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="styleSheet">
-             <string notr="true">color: rgb(255, 255, 255);background-color: rgb(125, 39, 255)</string>
-            </property>
-            <property name="text">
-             <string>DJ</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="rosterOfficialPB">
-            <property name="toolTip">
-             <string>Make the selected player the Referee. Called last.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="styleSheet">
-             <string notr="true">color: rgb(255, 255, 255);background-color: rgb(0, 0, 0)</string>
-            </property>
-            <property name="text">
-             <string>Official</string>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="movePlayerUpPB">
-            <property name="toolTip">
-             <string>Move the selected player earlier in the order.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="movePlayerDownPB">
-            <property name="toolTip">
-             <string>Move the selected player later in the order.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="removePlayerPB">
-            <property name="toolTip">
-             <string>Remove the selected players from the roster.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QPushButton" name="clearRosterPB">
-            <property name="toolTip">
-             <string>Remove everyone from the roster. This does not ask first.</string>
-            </property>
-            <property name="font">
-             <font>
-              <pointsize>12</pointsize>
-             </font>
-            </property>
-            <property name="text">
-             <string/>
-            </property>
-           </widget>
-          </item>
-         </layout>
-        </item>
-        <item>
-         <widget class="Line" name="rosterPreviewLN">
-          <property name="orientation">
-           <enum>Qt::Orientation::Vertical</enum>
-          </property>
+             </property>
+             <property name="selectionMode">
+              <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterRemoveHL">
+             <item>
+              <widget class="QLabel" name="rosterRemoveLBL">
+               <property name="font">
+                <font>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Remove selected</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="removePlayerPB">
+               <property name="toolTip">
+                <string>Remove the selected players from the roster.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="rosterRemoveHS">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="rosterClearLBL">
+               <property name="font">
+                <font>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Clear all</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="clearRosterPB">
+               <property name="toolTip">
+                <string>Remove everyone from the roster. This does not ask first.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
          </widget>
         </item>
         <item>
-         <layout class="QVBoxLayout" name="rosterPreviewVL">
-          <property name="rightMargin">
-           <number>0</number>
+         <widget class="QGroupBox" name="rosterOrderGB">
+          <property name="styleSheet">
+           <string notr="true">QGroupBox#rosterOrderGB {font-size: 12pt; font-weight: bold; border: 1px solid palette(mid); border-radius: 6px; margin-top: 22px;}
+QGroupBox#rosterOrderGB::title {subcontrol-origin: margin; left: 6px;}</string>
           </property>
-          <item>
-           <layout class="QHBoxLayout" name="rosterFontHL" stretch="0,0">
-            <item>
-             <widget class="QLabel" name="rosterFontLBL">
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Font:</string>
-              </property>
-              <property name="alignment">
-               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QFontComboBox" name="rosterFontCB">
-              <property name="toolTip">
-               <string>Font for all player names.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <widget class="QLabel" name="rosterPreviewLBL">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>288</width>
-              <height>162</height>
-             </size>
-            </property>
-            <property name="maximumSize">
-             <size>
-              <width>288</width>
-              <height>162</height>
-             </size>
-            </property>
-            <property name="styleSheet">
-             <string notr="true">color: rgb(255, 255, 255);
-background-color: rgb(0, 0, 0);</string>
-            </property>
-            <property name="frameShape">
-             <enum>QFrame::Shape::Box</enum>
-            </property>
-            <property name="text">
-             <string/>
-            </property>
-            <property name="alignment">
-             <set>Qt::AlignmentFlag::AlignCenter</set>
-            </property>
-            <property name="textInteractionFlags">
-             <set>Qt::TextInteractionFlag::NoTextInteraction</set>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <widget class="QSlider" name="rosterTextSLD">
-            <property name="toolTip">
-             <string>Size of all player names.</string>
-            </property>
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>0</width>
-              <height>30</height>
-             </size>
-            </property>
-            <property name="minimum">
-             <number>10</number>
-            </property>
-            <property name="maximum">
-             <number>100</number>
-            </property>
-            <property name="value">
-             <number>50</number>
-            </property>
-            <property name="orientation">
-             <enum>Qt::Orientation::Horizontal</enum>
-            </property>
-           </widget>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="rosterCallHL">
-            <item>
-             <widget class="QPushButton" name="rosterCallOnPB">
-              <property name="toolTip">
-               <string>Start of the show: sort into call-on order and select the first player.
+          <property name="title">
+           <string>3  Set the order</string>
+          </property>
+          <layout class="QVBoxLayout" name="rosterOrderVL">
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="rosterStartLBL">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Start of show</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="rosterCallOnPB">
+             <property name="toolTip">
+              <string>Start of the show: sort into call-on order and select the first player.
 Order: first team, second team, DJ, Referee.
 Then press Show for the first player and Next for each one after.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Call On</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="rosterOffByPlayerPB">
-              <property name="toolTip">
-               <string>End of the show: alternate one losing player, one winning player, then DJ and Referee.
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Call On</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterCallOnHintLBL">
+             <property name="font">
+              <font>
+               <pointsize>10</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>One team, then the other</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="rosterOrderVS1">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterEndLBL">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>End of show</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="rosterOffByPlayerPB">
+             <property name="toolTip">
+              <string>End of the show: alternate one losing player, one winning player, then DJ and Referee.
 Uses the current score. Then press Show, and Next for each player after.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Off by Player</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="rosterOffByTeam">
-              <property name="toolTip">
-               <string>End of the show: sort the whole losing team first, then the winners, DJ and Referee.
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Off by Player</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterOffByPlayerHintLBL">
+             <property name="font">
+              <font>
+               <pointsize>10</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Alternates losing and winning players</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QPushButton" name="rosterOffByTeam">
+             <property name="toolTip">
+              <string>End of the show: sort the whole losing team first, then the winners, DJ and Referee.
 Uses the current score. Then press Show, and Next for each player after.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Off By Team</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="monitorSendHL" stretch="0,0">
-            <property name="spacing">
-             <number>6</number>
-            </property>
-            <property name="sizeConstraint">
-             <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
-            </property>
-            <item>
-             <widget class="QPushButton" name="rosterOnMainPB">
-              <property name="toolTip">
-               <string>Show the selected player on the Main screen. Use this for the first player.</string>
-              </property>
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Show on Main</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="rosterOnAuxPB">
-              <property name="toolTip">
-               <string>Show the selected player on the Auxiliary screen. Use this for the first player.</string>
-              </property>
-              <property name="sizePolicy">
-               <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-                <horstretch>0</horstretch>
-                <verstretch>0</verstretch>
-               </sizepolicy>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Show on Aux</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item>
-           <layout class="QHBoxLayout" name="rosterNextHL">
-            <item>
-             <widget class="QPushButton" name="rosterNextOnMainPB">
-              <property name="toolTip">
-               <string>Move to the next player and show them on the Main screen.
+             </property>
+             <property name="font">
+              <font>
+               <pointsize>12</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Off By Team</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterOffByTeamHintLBL">
+             <property name="font">
+              <font>
+               <pointsize>10</pointsize>
+              </font>
+             </property>
+             <property name="text">
+              <string>Whole losing team first</string>
+             </property>
+             <property name="wordWrap">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <spacer name="rosterOrderVS2">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterMoveLBL">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Move selected</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterMoveHL">
+             <item>
+              <widget class="QPushButton" name="movePlayerUpPB">
+               <property name="toolTip">
+                <string>Move the selected player earlier in the order.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="movePlayerDownPB">
+               <property name="toolTip">
+                <string>Move the selected player later in the order.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string/>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="rosterShowGB">
+          <property name="styleSheet">
+           <string notr="true">QGroupBox#rosterShowGB {font-size: 12pt; font-weight: bold; border: 1px solid palette(mid); border-radius: 6px; margin-top: 22px;}
+QGroupBox#rosterShowGB::title {subcontrol-origin: margin; left: 6px;}</string>
+          </property>
+          <property name="title">
+           <string>4  Show them</string>
+          </property>
+          <layout class="QVBoxLayout" name="rosterShowVL">
+           <property name="leftMargin">
+            <number>8</number>
+           </property>
+           <property name="topMargin">
+            <number>8</number>
+           </property>
+           <property name="rightMargin">
+            <number>8</number>
+           </property>
+           <property name="bottomMargin">
+            <number>8</number>
+           </property>
+           <item>
+            <layout class="QHBoxLayout" name="rosterPreviewHL">
+             <item>
+              <spacer name="rosterPreviewHS1">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="rosterPreviewVL">
+               <item>
+                <widget class="QLabel" name="rosterPreviewLBL">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>288</width>
+                   <height>162</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>288</width>
+                   <height>162</height>
+                  </size>
+                 </property>
+                 <property name="styleSheet">
+                  <string notr="true">color: rgb(255, 255, 255);
+background-color: rgb(0, 0, 0);</string>
+                 </property>
+                 <property name="frameShape">
+                  <enum>QFrame::Shape::Box</enum>
+                 </property>
+                 <property name="text">
+                  <string/>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignmentFlag::AlignCenter</set>
+                 </property>
+                 <property name="textInteractionFlags">
+                  <set>Qt::TextInteractionFlag::NoTextInteraction</set>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <spacer name="rosterPreviewHS2">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterFontHL" stretch="0,1">
+             <item>
+              <widget class="QLabel" name="rosterFontLBL">
+               <property name="font">
+                <font>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Font:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QFontComboBox" name="rosterFontCB">
+               <property name="toolTip">
+                <string>Font for all player names.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterTextSizeHL" stretch="0,1">
+             <item>
+              <widget class="QLabel" name="rosterTextSizeLBL">
+               <property name="font">
+                <font>
+                 <pointsize>10</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Text size:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSlider" name="rosterTextSLD">
+               <property name="toolTip">
+                <string>Size of all player names.</string>
+               </property>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>0</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="minimum">
+                <number>10</number>
+               </property>
+               <property name="maximum">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>50</number>
+               </property>
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <spacer name="rosterShowVS">
+             <property name="orientation">
+              <enum>Qt::Orientation::Vertical</enum>
+             </property>
+             <property name="sizeHint" stdset="0">
+              <size>
+               <width>0</width>
+               <height>0</height>
+              </size>
+             </property>
+            </spacer>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterFirstLBL">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>First player</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="monitorSendHL">
+             <item>
+              <widget class="QPushButton" name="rosterOnMainPB">
+               <property name="toolTip">
+                <string>Show the selected player on the Main screen. Use this for the first player.</string>
+               </property>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Show on Main</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="rosterOnAuxPB">
+               <property name="toolTip">
+                <string>Show the selected player on the Auxiliary screen. Use this for the first player.</string>
+               </property>
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Show on Aux</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QLabel" name="rosterNextLBL">
+             <property name="font">
+              <font>
+               <pointsize>11</pointsize>
+               <bold>true</bold>
+              </font>
+             </property>
+             <property name="text">
+              <string>Each player after</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="rosterNextHL">
+             <item>
+              <widget class="QPushButton" name="rosterNextOnMainPB">
+               <property name="toolTip">
+                <string>Move to the next player and show them on the Main screen.
 After the last player, it starts again from the top.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Next on Main</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="rosterNextOnAuxPB">
-              <property name="toolTip">
-               <string>Move to the next player and show them on the Auxiliary screen.
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Next on Main</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="rosterNextOnAuxPB">
+               <property name="toolTip">
+                <string>Move to the next player and show them on the Auxiliary screen.
 After the last player, it starts again from the top.</string>
-              </property>
-              <property name="font">
-               <font>
-                <pointsize>12</pointsize>
-               </font>
-              </property>
-              <property name="text">
-               <string>Next on Aux</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                </font>
+               </property>
+               <property name="text">
+                <string>Next on Aux</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
         </item>
        </layout>
       </widget>
