@@ -365,11 +365,7 @@ class ImproTronControlBoard(QWidget):
         # Load the last saved hotbutton file
         lastHotButtons = self._settings.get_last_hot_button_file()
         if len(lastHotButtons) > 0:
-            with open(lastHotButtons, 'r') as json_file:
-                button_data = json.load(json_file)
-
-            for button in range(self.ui.hotButtonHL.count()):
-                self.hot_buttons[button].load(button_data)
+            self.load_hot_button_file(lastHotButtons)
 
         # Set a slot for the clear, load and save buttons
         self.ui.hotButtonClearPB.clicked.connect(self.clearHotButtonsClicked)
@@ -1100,6 +1096,21 @@ class ImproTronControlBoard(QWidget):
         for button in range(self.ui.hotButtonHL.count()):
             self.hot_buttons[button].clear()
 
+    # A damaged file leaves the buttons as they are so that it can't stop the app from starting
+    def load_hot_button_file(self, file_name) -> bool:
+        try:
+            with open(file_name, 'r', encoding='utf-8-sig') as json_file:
+                button_data = json.load(json_file)
+            if not isinstance(button_data, dict) or "titleHotButton1" not in button_data:
+                raise ValueError("not a hot button file")
+        except (OSError, ValueError, RecursionError) as e:
+            logger.error(f"Hot buttons could not be loaded from {file_name}: {e}")
+            return False
+
+        for hot_button in self.hot_buttons:
+            hot_button.load(button_data)
+        return True
+
     @Slot()
     def loadHotButtonsClicked(self):
         file_name = QFileDialog.getOpenFileName(self.ui, "Load Hot Buttons",
@@ -1108,15 +1119,12 @@ class ImproTronControlBoard(QWidget):
 
         # Read the JSON data from the file
         if len(file_name[0]) > 0:
-
-            # Remember the last loaded hotbutton file for when the app is started
-            self._settings.set_last_hot_button_file(file_name[0])
-
-            with open(file_name[0], 'r') as json_file:
-                button_data = json.load(json_file)
-
-            for button in range(self.ui.hotButtonHL.count()):
-                self.hot_buttons[button].load(button_data)
+            if self.load_hot_button_file(file_name[0]):
+                # Remember the last loaded hotbutton file for when the app is started
+                self._settings.set_last_hot_button_file(file_name[0])
+            else:
+                QMessageBox.warning(self.ui, "Load Hot Buttons",
+                    f"{file_name[0]} is damaged or is not a hot button file. The buttons were not changed.")
 
     @Slot()
     def saveHotButtonsClicked(self):

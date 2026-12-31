@@ -452,8 +452,11 @@ class HotButtonHandler(QObject):
         hot_buttons_json[self.hot_button_image_file.objectName()] = self.hot_button_image_file.text()
 
     def load(self, hot_buttons_json):
-        self.hot_button_title.setText(hot_buttons_json[self.hot_button_title.objectName()])
-        self.hot_button_image_file.setText(hot_buttons_json[self.hot_button_image_file.objectName()])
+        # Missing or unusable entries go back to an unassigned button
+        title = hot_buttons_json.get(self.hot_button_title.objectName())
+        image_file = hot_buttons_json.get(self.hot_button_image_file.objectName())
+        self.hot_button_title.setText(title if isinstance(title, str) else f"Button {self.button_number}")
+        self.hot_button_image_file.setText(image_file if isinstance(image_file, str) else "")
 
     @Slot(str)
     def hotButtonNameChange(self,new_name):
