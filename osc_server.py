@@ -185,7 +185,7 @@ class OSCServer(QObject):
             else:
                 logger.warning(f"OSCServer: Missing sound fx tag list in {args}")
         elif address == OSC_SFX_STOP:
-            self.sfxPlayAction.emit("")  # empty string = stop all sound fx
+            self.stopAllSFXSignal.emit()
         else:
             logger.info(f"OSCServer: Unhandled OSC address {address} with args {args}")
 
@@ -194,7 +194,7 @@ class OSCServer(QObject):
     def handle_media_action(self, args):
         # Ensure there is at least one argument (the monitor)
         if not args:
-            self.logger.warning("OSCServer: Missing monitor argument for media action.")
+            logger.warning("OSCServer: Missing monitor argument for media action.")
             return
 
         # Extract the monitor name from args[0]
@@ -224,7 +224,7 @@ class OSCServer(QObject):
         """
         # 1. We need at least monitor and file_path (length 2)
         if not args or len(args) < 2:
-            self.logger.warning("OSCServer: Missing arguments. Expected [monitor, file_path, loop_flag].")
+            logger.warning("OSCServer: Missing arguments. Expected [monitor, file_path, loop_flag].")
             return
 
         # 2. Extract monitor and clean path string

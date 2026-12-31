@@ -600,22 +600,30 @@ class MonitorPreview(SmartOverlayLabel):
                     # Handle remote URLs
                     self.load_image_from_url(url.toString())
         elif mime_data.hasImage():
-            image = mime_data.imageData()
-            self.load_image(image)
+            self.load_image(mime_data.imageData())
 
         event.acceptProposedAction()
 
     def load_media_from_file(self, file_path: str):
         """Routes local file path to the overlay engine and synchs the monitor."""
-        if not QFileInfo.exists(file_path):
+        # Ignore anything that isn't a readable image so a bad drop can't blank the audience's screen
+        if not QImageReader(file_path).canRead():
+            logger.warning(f"Dropped file is not a supported image: {file_path}")
             return
 
         # Load locally inside preview (SmartOverlayLabel determines QMovie vs QPixmap)
         self.set_background(file_path)
+        self.monitor.show_file(file_path)
 
-        # Notify external monitor display engine
-        if hasattr(self.monitor, "set_background"):
-            self.monitor.set_background(file_path)
+    def load_image(self, image: QImage):
+        """Shows image data dropped without a link or file, such as from an image editor."""
+        pixmap = QPixmap.fromImage(QImage(image))
+        if pixmap.isNull():
+            logger.warning("Dropped image data could not be read")
+            return
+
+        self.set_background_pixmap(pixmap)
+        self.monitor.show_pixmap(pixmap)
 
     def load_image_from_url(self, dropped_url: str):
         url = QUrl(dropped_url)
