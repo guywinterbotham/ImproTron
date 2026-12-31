@@ -15,6 +15,7 @@
         "monitor_preview.py",
         "osc_server.py",
         "ui_ImproTron.py",
-        "roster_feature.py"
+        "roster_feature.py",
+        "recent_images_feature.py"
     ]
 }

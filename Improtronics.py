@@ -266,6 +266,16 @@ class ImproTron(QMainWindow):
         self.blackout() # Clears the display
         self.ui.textDisplay.set_background(file_name)
 
+    # The file being shown, or an empty string if it is something else such as a score, text or video
+    def current_media(self) -> str:
+        if self.ui.stackedWidget.currentWidget() is not self.ui.displayText:
+            return ""
+        return self.ui.textDisplay.background_file
+
+    # Record the file that holds an image shown from memory. It is forgotten when the display changes.
+    def set_media_source(self, file_name: str):
+        self.ui.textDisplay.background_file = file_name
+
     # Find the optimal width for the team name
     def find_optimal_team_font_size(self, nameLabel):
 

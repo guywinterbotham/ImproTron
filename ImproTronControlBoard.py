@@ -25,6 +25,7 @@ from text_feature import TextFeature
 from media_features import MediaFeatures
 from thingz_feature import ThingzFeature
 from roster_feature import RosterFeature
+from recent_images_feature import RecentImagesFeature
 from monitor_preview import MonitorPreview
 import utilities
 from monitor_preview import SmartOverlayLabel
@@ -117,6 +118,19 @@ class ImproTronControlBoard(QWidget):
         # Custom Signals allows the media feature to leave screen control encapulated in the control panel
         self.media_features.mainMediaShow.connect(self.showMediaOnMain)
         self.media_features.auxMediaShow.connect(self.showMediaOnAux)
+
+        # Recent images: everything dropped, pasted or loaded by hand. Hot buttons, slides and OSC images are left
+        # out because they can already be recalled and would push out the images that can't be.
+        self.recent_images_feature = RecentImagesFeature(self.ui, self._settings, self.mainDisplay, self.auxiliaryDisplay,
+                                                         self.media_features, self.shared_network_manager)
+        self.recent_images_feature.mainMediaShow.connect(self.showMediaOnMain)
+        self.recent_images_feature.auxMediaShow.connect(self.showMediaOnAux)
+        for preview in (self.main_preview, self.aux_preview):
+            preview.fileReceived.connect(self.recent_images_feature.add_file)
+            preview.dataReceived.connect(lambda data, name, display=preview.monitor:
+                                         self.recent_images_feature.record_data(display, data, name))
+            preview.pixmapReceived.connect(lambda pixmap, display=preview.monitor:
+                                           self.recent_images_feature.record_pixmap(display, pixmap))
 
         # Camera Configuration
         # Wire camera controls
@@ -390,6 +404,7 @@ class ImproTronControlBoard(QWidget):
         self.mainDisplay.shutdown()
         self.auxiliaryDisplay.shutdown()
         self.oscServer.disconnectOSCServer()
+        self.recent_images_feature.shutdown()
         self.thread.quit()
         self.ui.removeEventFilter(self)
         self.deleteLater()
@@ -455,11 +470,15 @@ class ImproTronControlBoard(QWidget):
 
     @Slot()
     def getImageFileMain(self):
-        self.showMediaOnMain(self.media_features.select_image_file())
+        file_name = self.media_features.select_image_file()
+        self.showMediaOnMain(file_name)
+        self.recent_images_feature.add_file(file_name)
 
     @Slot()
     def getImageFileAuxiliary(self):
-        self.showMediaOnAux(self.media_features.select_image_file())
+        file_name = self.media_features.select_image_file()
+        self.showMediaOnAux(file_name)
+        self.recent_images_feature.add_file(file_name)
 
     @Slot()
     def getVideoFile(self):

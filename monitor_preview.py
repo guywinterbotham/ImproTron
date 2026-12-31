@@ -1,6 +1,6 @@
 import logging
 
-from PySide6.QtCore import Slot, Qt, QFileInfo, QUrl, QSize, QRect, QBuffer, QIODevice, QByteArray
+from PySide6.QtCore import Slot, Signal, Qt, QFileInfo, QUrl, QSize, QRect, QBuffer, QIODevice, QByteArray
 from PySide6.QtGui import QFont, QColor, QMovie, QPixmap, QPainter, QDragEnterEvent, QDropEvent, QGuiApplication, QFontMetrics, QImageReader, QImage, QPalette
 from PySide6.QtWidgets import QLabel
 from PySide6.QtNetwork import QNetworkRequest, QNetworkReply
@@ -536,6 +536,11 @@ class SmartOverlayLabel(QLabel):
 # Manages the display monitors' dashboard previews. Inherits directly
 # from SmartOverlayLabel to share the permanent animation engine.
 class MonitorPreview(SmartOverlayLabel):
+    # Emitted after an image dropped or pasted here has been shown, so it can be kept in the recent images
+    fileReceived = Signal(str)
+    dataReceived = Signal(object, str)    # Raw image file contents and a name for it
+    pixmapReceived = Signal(object)
+
     def __init__(self, original_label, layout, monitor, stretch, shared_network_manager, parent=None):
         # Initialize the single permanent QMovie container inside SmartOverlayLabel
         super().__init__(parent=parent, stretch=stretch, single_loop = True)
@@ -614,6 +619,7 @@ class MonitorPreview(SmartOverlayLabel):
         # Load locally inside preview (SmartOverlayLabel determines QMovie vs QPixmap)
         self.set_background(file_path)
         self.monitor.show_file(file_path)
+        self.fileReceived.emit(file_path)
 
     def load_image(self, image: QImage):
         """Shows image data dropped without a link or file, such as from an image editor."""
@@ -624,6 +630,7 @@ class MonitorPreview(SmartOverlayLabel):
 
         self.set_background_pixmap(pixmap)
         self.monitor.show_pixmap(pixmap)
+        self.pixmapReceived.emit(pixmap)
 
     def load_image_from_url(self, dropped_url: str):
         url = QUrl(dropped_url)
@@ -653,6 +660,7 @@ class MonitorPreview(SmartOverlayLabel):
 
                         if hasattr(self.monitor, "show_animated_buffer"):
                             self.monitor.show_animated_buffer(raw_data)
+                        self.dataReceived.emit(raw_data, url.fileName())
                     else:
                         # Static frame payload handling
                         buffer.close()
@@ -661,6 +669,7 @@ class MonitorPreview(SmartOverlayLabel):
                             self.set_background_pixmap(pixmap)
                             if hasattr(self.monitor, "show_pixmap"):
                                 self.monitor.show_pixmap(pixmap)
+                            self.dataReceived.emit(raw_data, url.fileName())
                 else:
                     logger.warning(f"Error downloading image: {reply.errorString()}")
             finally:
@@ -678,6 +687,8 @@ class MonitorPreview(SmartOverlayLabel):
             self.set_background_pixmap(pixmap)
 
             self.monitor.show_pixmap(pixmap)
+            if not pixmap.isNull():
+                self.pixmapReceived.emit(pixmap)
 
     # Remember the monitor stretch status
     @Slot(Qt.CheckState)
