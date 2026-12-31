@@ -1,6 +1,6 @@
 # media_features.py
 import logging
-from PySide6.QtCore import (Qt, QObject, Slot, Signal, QFileInfo, QDirIterator, QUrl, QRandomGenerator, QVariantAnimation, QTimer,
+from PySide6.QtCore import (Qt, QObject, QEvent, Slot, Signal, QFileInfo, QDirIterator, QUrl, QRandomGenerator, QVariantAnimation, QTimer,
                                 QEasingCurve, QFile, QJsonDocument, QSaveFile, QIODevice, QDir, QModelIndex, QFileSystemWatcher)
 from PySide6.QtGui import QImageReader, QColor, QMovie
 from PySide6.QtWidgets import QApplication, QFileDialog, QMessageBox, QStyle, QPushButton, QListWidgetItem, QColorDialog
@@ -70,6 +70,9 @@ class MediaFeatures(QObject):
         self.music_player = QMediaPlayer(self)
         self.music_audio = QAudioOutput(self)
         self.music_player.setAudioOutput(self.music_audio)
+
+        # Seek waiting for its track to load, held as (source, position in ms)
+        self._pending_seek = None
 
         # Auto-advance logic
         self.music_player.mediaStatusChanged.connect(self._on_status_changed)
@@ -228,6 +231,11 @@ class MediaFeatures(QObject):
 
         # Connect the media player to retrieve duration after the file is loaded
         self.music_player.positionChanged.connect(self._update_player_progress)
+        self.music_player.seekableChanged.connect(self.ui.musicPositionSLD.setEnabled)
+        self.ui.musicPositionSLD.valueChanged.connect(self._update_player_times)
+        self.ui.musicPositionSLD.sliderPressed.connect(self._music_drag_started)
+        self.ui.musicPositionSLD.sliderReleased.connect(self._music_drag_finished)
+        self.ui.musicPositionSLD.installEventFilter(self)
         self.music_player.durationChanged.connect(self._update_player_duration)
         self.music_player.metaDataChanged.connect(self.update_metadata_display)
 
@@ -419,7 +427,7 @@ class MediaFeatures(QObject):
 
             # We sort the keys (sound0, sound1, etc.) to ensure the
             # queue loads in the correct numerical order.
-            for key in sorted(sound_data.keys()):
+            for key in sorted(sound_data.keys(), key=lambda x: int(''.join(filter(str.isdigit, x)) or 0)):
                 path = sound_data[key]
                 if path:
                     file_info = QFileInfo(path)
@@ -453,7 +461,9 @@ class MediaFeatures(QObject):
             self.music_player.play()
             return
 
-        self.music_player.setPosition(0)
+        # When stopped, start from wherever the slider was left
+        if self.music_player.isPlaying():
+            self.music_player.setPosition(0)
         self.music_player.play()
 
     @Slot()
@@ -470,14 +480,17 @@ class MediaFeatures(QObject):
         if self.ui.soundSearchSFXCB.isChecked():
             self.stop_all_sfx()
         else:
-            self.music_player.stop()
+            self._stop_music()
 
     def music_player_handle_error(self, error, error_string):
         # Log the error
         logger.error(f"Music Player Error: {error} - {error_string}")
 
     # Stops any active fade animation and restores volume to the current UI slider level.
+    # Every new track calls this first, so it also drops a seek still waiting on the previous one.
     def reset_fade_and_restore_volume(self):
+        self._pending_seek = None
+
         if self._fade_animation.state() == QVariantAnimation.State.Running:
             self._fade_animation.stop()
 
@@ -530,9 +543,40 @@ class MediaFeatures(QObject):
     #Automatically plays next track when one ends.
     @Slot(int)
     def _on_status_changed(self, status):
+        self._apply_pending_seek()
+
         if status == QMediaPlayer.MediaStatus.EndOfMedia and self.is_queue_mode == True:
             self.current_track_index += 1
             self.play_current_index()
+
+    # Tracks load in the background and can't seek until that finishes. Playing has to wait too,
+    # because a play request made while loading starts the track from the beginning.
+    def _apply_pending_seek(self):
+        if self._pending_seek is None or self.music_player.mediaStatus() == QMediaPlayer.MediaStatus.LoadingMedia:
+            return
+
+        source, position = self._pending_seek
+        self._pending_seek = None
+
+        # Another track was chosen while this one was loading
+        if source != self.music_player.source():
+            return
+
+        if self.music_player.isSeekable():
+            self._seek_music(position)
+        else:
+            logger.warning(f"OSC Seek and Play Sound: {source.fileName()} does not support seeking")
+        self.music_player.play()
+
+    # Qt stalls if asked to jump to the very end of a track, so stop just short and let it finish.
+    def _seek_music(self, position: int):
+        latest = max(0, self.music_player.duration() - 500)
+        self.music_player.setPosition(min(position, latest))
+
+    # Stops the music, including a track still waiting to load
+    def _stop_music(self):
+        self._pending_seek = None
+        self.music_player.stop()
 
     # Uses the music player for background music.
     def play_current_index(self):
@@ -555,7 +599,7 @@ class MediaFeatures(QObject):
     def onOSCServerPlaylistAction(self, play_list):
         # Zero length tag list will stop play
         if len(play_list) == 0:
-            self.music_player.stop()
+            self._stop_music()
             return
 
         config_dir = QDir(self._settings.get_config_dir())
@@ -709,7 +753,7 @@ class MediaFeatures(QObject):
     def onOSCServerSoundAction(self, tags):
         # Zero length tag list will stop play
         if len(tags) == 0:
-            self.music_player.stop()
+            self._stop_music()
             return
 
         foundSounds = self.media_file_database.search_sounds(tags, True)
@@ -733,7 +777,7 @@ class MediaFeatures(QObject):
     def onOSCServerSeekAction(self, seek_point, tags):
         # Zero length tag list will stop play
         if len(tags) == 0:
-            self.music_player.stop()
+            self._stop_music()
             return
 
         foundSounds = self.media_file_database.search_sounds(tags, True)
@@ -745,13 +789,10 @@ class MediaFeatures(QObject):
             # Stop active fade and restore volume
             self.reset_fade_and_restore_volume()
 
-            self.music_player.setSource(QUrl.fromLocalFile(file))
-            self.music_player.setPosition(0)
-            if self.music_player.isSeekable():
-                self.music_player.setPosition(int(seek_point*1000.0))
-            else:
-                logging.warning("OSC Seek and Play Sound: Audio file does not support seeking")
-            self.music_player.play()
+            source = QUrl.fromLocalFile(file)
+            self.music_player.setSource(source)
+            self._pending_seek = (source, int(seek_point*1000.0))
+            self._apply_pending_seek() # Seeks now if the track is already loaded
 
         else:
             logging.warning(f"OSC Seek and Play Sound: sound matching {tags} not found")
@@ -762,7 +803,7 @@ class MediaFeatures(QObject):
     def onOSCServerStingerAction(self, tags):
         # Zero length tag list will stop play
         if len(tags) == 0:
-            self.music_player.stop()
+            self._stop_music()
             return
 
         foundSounds = self.media_file_database.search_sounds(tags, True)
@@ -821,7 +862,7 @@ class MediaFeatures(QObject):
     @Slot()
     def _finalize_music_stop(self):
         """Called when the animation finishes reaching 0.0"""
-        self.music_player.stop()
+        self._stop_music()
         # Optional: Reset volume to a default for the next track
         vol = self.ui.soundVolumeSL.value() / self.ui.soundVolumeSL.maximum()
         self.music_player.audioOutput().setVolume(vol)
@@ -876,11 +917,13 @@ class MediaFeatures(QObject):
     @Slot(QModelIndex)
     @Slot(QListWidgetItem)
     def sound_play(self, target: QModelIndex | QListWidgetItem | None = None):
-        # Resume paused main track if SFX checkbox is NOT active
-        if not self.ui.soundSearchSFXCB.isChecked():
-            if self.music_player.playbackState() == QMediaPlayer.PlaybackState.PausedState:
-                self.music_player.play()
-                return
+        sfx_mode = self.ui.soundSearchSFXCB.isChecked()
+        is_paused = self.music_player.playbackState() == QMediaPlayer.PlaybackState.PausedState
+
+        # The Play button always resumes paused music. A double-click names a track, so that is checked below.
+        if is_paused and not sfx_mode and not isinstance(target, (QListWidgetItem, QModelIndex)):
+            self.music_player.play()
+            return
 
         file_path = None
 
@@ -906,8 +949,13 @@ class MediaFeatures(QObject):
         if not file_path or not QFileInfo.exists(file_path):
             return
 
+        # Double-clicking the paused track resumes it
+        if is_paused and not sfx_mode and self.music_player.source() == QUrl.fromLocalFile(file_path):
+            self.music_player.play()
+            return
+
         # SFX Mode Branch: Spawns concurrent, overlapping QSoundEffect instance
-        if self.ui.soundSearchSFXCB.isChecked():
+        if sfx_mode:
             sound = QSoundEffect(self)
             sound.setSource(QUrl.fromLocalFile(file_path))
 
@@ -941,7 +989,7 @@ class MediaFeatures(QObject):
         else:
             self.music_player.setLoops(QMediaPlayer.Once)
             if self.music_player.isPlaying():
-                self.music_player.stop()
+                self._stop_music()
 
     @Slot()
     def sound_move_up(self):
@@ -1160,26 +1208,59 @@ class MediaFeatures(QObject):
 
         self.active_sound_effects.clear()
 
-    # Mini Music Player On the Main Control area monitors the currrently play song
-    # Calculates time remaining and updates the progress bar.
-    # param position: The current playback position in milliseconds.
+    # Mini Music Player on the Main Control area monitors the currently playing song.
+    # The slider follows the track, and clicking or dragging it moves the track.
     @Slot(int)
     def _update_player_duration(self, duration: int):
-        self.ui.musicPlayerProgress.setRange(0, duration)
+        self.ui.musicPositionSLD.setRange(0, duration)
+        self._update_player_times(self.ui.musicPositionSLD.value())
 
+    # param position: The current playback position in milliseconds.
     @Slot(int)
     def _update_player_progress(self, position: int):
-        self.ui.musicPlayerProgress.setValue(position)
+        # Leave the slider alone while the operator is dragging it
+        if not self.ui.musicPositionSLD.isSliderDown():
+            self.ui.musicPositionSLD.setValue(position)
 
-        duration = self.music_player.duration()
-        remaining_ms = max(0, duration - position)
+    # While dragging, these show the point being chosen rather than the one playing
+    @Slot(int)
+    def _update_player_times(self, position: int):
+        remaining = max(0, self.ui.musicPositionSLD.maximum() - position)
+        self.ui.musicElapsedLBL.setText(self._format_time(position))
+        self.ui.musicRemainingLBL.setText(f"-{self._format_time(remaining)}")
 
-        seconds = (remaining_ms // 1000) % 60
-        minutes = (remaining_ms // (1000 * 60)) % 60
+    @staticmethod
+    def _format_time(ms: int) -> str:
+        minutes, seconds = divmod(ms // 1000, 60)
+        return f"{minutes:02d}:{seconds:02d}"
 
-        # Format as negative remaining time (e.g., -01:45)
-        time_str = f"{minutes:02d}:{seconds:02d}"
-        self.ui.musicPlayerProgress.setFormat(time_str)
+    @Slot()
+    def _music_drag_started(self):
+        self._drag_source = self.music_player.source()
+
+    @Slot()
+    def _music_drag_finished(self):
+        # A queue or the iPad may have changed the track during the drag
+        if self._drag_source == self.music_player.source():
+            self._seek_music(self.ui.musicPositionSLD.value())
+        else:
+            self.ui.musicPositionSLD.setValue(self.music_player.position())
+
+    def eventFilter(self, obj, event):
+        slider = self.ui.musicPositionSLD
+        if obj is slider:
+            # A stray scroll shouldn't move the music
+            if event.type() == QEvent.Type.Wheel:
+                return True
+
+            # Bring the handle to the click. By default, Qt only moves it one step in that direction.
+            if (event.type() == QEvent.Type.MouseButtonPress and event.button() == Qt.MouseButton.LeftButton
+                    and slider.isEnabled()):
+                handle = slider.style().pixelMetric(QStyle.PixelMetric.PM_SliderLength, None, slider)
+                slider.setValue(QStyle.sliderValueFromPosition(
+                    slider.minimum(), slider.maximum(),
+                    int(event.position().x()) - handle // 2, slider.width() - handle))
+        return super().eventFilter(obj, event)
 
     # Reads standard metadata (Title, Artist) from QMediaPlayer and updates the UI labels.
     # Uses file name as a fallback if metadata is missing.

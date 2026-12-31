@@ -74,6 +74,9 @@
           </item>
           <item>
            <widget class="QLineEdit" name="teamNameLeft">
+            <property name="toolTip">
+             <string>Left team name. Changes appear on the scoreboard straight away and are remembered.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -90,6 +93,9 @@
          <layout class="QHBoxLayout" name="leftScoreHL">
           <item>
            <widget class="QDoubleSpinBox" name="teamScoreLeft">
+            <property name="toolTip">
+             <string>Left team score. Press a Show Score button to display a change made here.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -111,6 +117,9 @@
           </item>
           <item>
            <widget class="QPushButton" name="add50PB">
+            <property name="toolTip">
+             <string>Add 5 to the left team and show the score on both screens.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -123,6 +132,9 @@
           </item>
           <item>
            <widget class="QPushButton" name="add32PB">
+            <property name="toolTip">
+             <string>Add 3 to the left team and 2 to the right, and show the score on both screens.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -196,6 +208,9 @@ background-color: rgb(0, 0, 0);</string>
          <layout class="QHBoxLayout" name="scoreShowHL">
           <item>
            <widget class="QPushButton" name="showScoresMainPB">
+            <property name="toolTip">
+             <string>Show the scoreboard on the Main screen.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -208,6 +223,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="showScoresAuxiliaryPB">
+            <property name="toolTip">
+             <string>Show the scoreboard on the Auxiliary screen.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -220,6 +238,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="showScoresBothPB">
+            <property name="toolTip">
+             <string>Show the scoreboard on both screens.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -236,6 +257,9 @@ background-color: rgb(0, 0, 0);</string>
          <layout class="QHBoxLayout" name="blackOutHL">
           <item>
            <widget class="QPushButton" name="blackoutMainPB">
+            <property name="toolTip">
+             <string>Clear the Main screen to black.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -248,6 +272,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="blackoutAuxPB">
+            <property name="toolTip">
+             <string>Clear the Auxiliary screen to black.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -260,6 +287,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="blackoutBothPB">
+            <property name="toolTip">
+             <string>Clear both screens to black.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -299,6 +329,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QCheckBox" name="stretchMainCB">
+              <property name="toolTip">
+               <string>Stretch images to fill the Main screen.
+Untick to keep their original shape.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -314,6 +348,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="pasteImageMainPB">
+              <property name="toolTip">
+               <string>Show the image you last copied on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -326,6 +363,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="loadImageMainPB">
+              <property name="toolTip">
+               <string>Choose an image or GIF from this PC to show on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -358,6 +398,10 @@ background-color: rgb(0, 0, 0);</string>
                 </property>
                 <item>
                  <widget class="QPushButton" name="playPlayerPB">
+                  <property name="toolTip">
+                   <string>Play from the point shown on the slider.
+If music is already playing, start the track again from the beginning.</string>
+                  </property>
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                     <horstretch>0</horstretch>
@@ -371,6 +415,9 @@ background-color: rgb(0, 0, 0);</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="pausePlayerPB">
+                  <property name="toolTip">
+                   <string>Pause the music. Press again to resume.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -378,6 +425,10 @@ background-color: rgb(0, 0, 0);</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="stopPlayerPB">
+                  <property name="toolTip">
+                   <string>Stop the music.
+While SFX Mode is on, this stops the sound effects instead.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -385,6 +436,10 @@ background-color: rgb(0, 0, 0);</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="loopPlayerPB">
+                  <property name="toolTip">
+                   <string>Repeat the current track until you turn this off.
+Turning it off stops the music straight away.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -395,6 +450,9 @@ background-color: rgb(0, 0, 0);</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="fadePlayerPB">
+                  <property name="toolTip">
+                   <string>Fade the music out, then stop. Set the fade time on the Music tab.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -492,17 +550,54 @@ background-color: rgb(0, 0, 0);</string>
                </layout>
               </item>
               <item>
-               <widget class="QProgressBar" name="musicPlayerProgress">
-                <property name="value">
+               <widget class="QSlider" name="musicPositionSLD">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="focusPolicy">
+                 <enum>Qt::FocusPolicy::NoFocus</enum>
+                </property>
+                <property name="toolTip">
+                 <string>Click or drag to play from any point in the track.
+To line it up first, pause, move the slider, then press Play.</string>
+                </property>
+                <property name="maximum">
                  <number>0</number>
                 </property>
-                <property name="alignment">
-                 <set>Qt::AlignmentFlag::AlignCenter</set>
-                </property>
-                <property name="format">
-                 <string>--:--</string>
+                <property name="orientation">
+                 <enum>Qt::Orientation::Horizontal</enum>
                 </property>
                </widget>
+              </item>
+              <item>
+               <layout class="QHBoxLayout" name="musicTimeHL">
+                <item>
+                 <widget class="QLabel" name="musicElapsedLBL">
+                  <property name="toolTip">
+                   <string>Current position in the track.</string>
+                  </property>
+                  <property name="text">
+                   <string>--:--</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="musicRemainingLBL">
+                  <property name="toolTip">
+                   <string>Time left in the track.</string>
+                  </property>
+                  <property name="text">
+                   <string>--:--</string>
+                  </property>
+                  <property name="alignment">
+                   <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
               </item>
              </layout>
             </widget>
@@ -527,6 +622,9 @@ background-color: rgb(0, 0, 0);</string>
                 </item>
                 <item>
                  <widget class="QTimeEdit" name="countDownTimer">
+                  <property name="toolTip">
+                   <string>Time to count down from.</string>
+                  </property>
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                     <horstretch>0</horstretch>
@@ -568,6 +666,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
                 </item>
                 <item>
                  <widget class="QTimeEdit" name="timeRedTimer">
+                  <property name="toolTip">
+                   <string>The timer turns red when this much time is left.</string>
+                  </property>
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                     <horstretch>0</horstretch>
@@ -593,6 +694,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
                 </property>
                 <item>
                  <widget class="QPushButton" name="startTimerPB">
+                  <property name="toolTip">
+                   <string>Start the countdown from the full time.</string>
+                  </property>
                   <property name="autoFillBackground">
                    <bool>false</bool>
                   </property>
@@ -603,6 +707,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="pauseTimerPB">
+                  <property name="toolTip">
+                   <string>Pause the countdown. Press again to carry on.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -610,6 +717,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
                 </item>
                 <item>
                  <widget class="QPushButton" name="resetTimerPB">
+                  <property name="toolTip">
+                   <string>Go back to the full time and keep counting down.</string>
+                  </property>
                   <property name="text">
                    <string/>
                   </property>
@@ -617,6 +727,10 @@ font: 12pt &quot;Segoe UI&quot;;</string>
                 </item>
                 <item>
                  <widget class="QCheckBox" name="timerVisibleMainCB">
+                  <property name="toolTip">
+                   <string>Show the timer over the Main screen.
+It keeps counting while hidden.</string>
+                  </property>
                   <property name="sizePolicy">
                    <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                     <horstretch>0</horstretch>
@@ -659,6 +773,10 @@ font: 12pt &quot;Segoe UI&quot;;</string>
             </item>
             <item>
              <widget class="QCheckBox" name="stretchAuxCB">
+              <property name="toolTip">
+               <string>Stretch images to fill the Auxiliary screen.
+Untick to keep their original shape.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -674,6 +792,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
             </item>
             <item>
              <widget class="QPushButton" name="pasteImageAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the image you last copied on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -686,6 +807,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
             </item>
             <item>
              <widget class="QPushButton" name="loadImageAuxiliaryPB">
+              <property name="toolTip">
+               <string>Choose an image or GIF from this PC to show on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -723,6 +847,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
           </item>
           <item>
            <widget class="QLineEdit" name="teamNameRight">
+            <property name="toolTip">
+             <string>Right team name. Changes appear on the scoreboard straight away and are remembered.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -739,6 +866,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
          <layout class="QHBoxLayout" name="rightScoreHL">
           <item>
            <widget class="QDoubleSpinBox" name="teamScoreRight">
+            <property name="toolTip">
+             <string>Right team score. Press a Show Score button to display a change made here.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -760,6 +890,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
           </item>
           <item>
            <widget class="QPushButton" name="add23PB">
+            <property name="toolTip">
+             <string>Add 2 to the left team and 3 to the right, and show the score on both screens.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -772,6 +905,9 @@ font: 12pt &quot;Segoe UI&quot;;</string>
           </item>
           <item>
            <widget class="QPushButton" name="add05PB">
+            <property name="toolTip">
+             <string>Add 5 to the right team and show the score on both screens.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -848,6 +984,11 @@ background-color: rgb(0, 0, 0);</string>
      <layout class="QHBoxLayout" name="hotButtonHL">
       <item>
        <widget class="QPushButton" name="hotPB1">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -860,6 +1001,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB2">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -872,6 +1018,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB3">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -884,6 +1035,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB4">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -896,6 +1052,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB5">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -908,6 +1069,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB6">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -920,6 +1086,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB7">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -932,6 +1103,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB8">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -944,6 +1120,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB9">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -956,6 +1137,11 @@ background-color: rgb(0, 0, 0);</string>
       </item>
       <item>
        <widget class="QPushButton" name="hotPB10">
+        <property name="toolTip">
+         <string>Left-click: show on the Main screen.
+Right-click: show on the Auxiliary screen.
+Set up in Preferences.</string>
+        </property>
         <property name="font">
          <font>
           <pointsize>12</pointsize>
@@ -1038,6 +1224,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QFontComboBox" name="fontComboBoxLeft">
+              <property name="toolTip">
+               <string>Font for the left text.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1047,6 +1236,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftTextColorPB">
+              <property name="toolTip">
+               <string>Choose the background color for the left text.
+The lettering turns black or white to stay readable.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -1069,6 +1262,10 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="leftCustomColorHL">
             <item>
              <widget class="QPushButton" name="leftColorPreset1">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1076,6 +1273,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset2">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1083,6 +1284,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset3">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1090,6 +1295,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset4">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1097,6 +1306,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset5">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1104,6 +1317,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset6">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1111,6 +1328,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset7">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1118,6 +1339,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="leftColorPreset8">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1127,6 +1352,10 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QTextEdit" name="leftTextBox">
+            <property name="toolTip">
+             <string>Text to show. It is resized to fill the screen.
+Press Windows + . (period) to add emoji.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1150,6 +1379,9 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="leftTextShowHL">
             <item>
              <widget class="QPushButton" name="showLeftTextMainPB">
+              <property name="toolTip">
+               <string>Show the left text on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1162,6 +1394,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showLeftTextAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the left text on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1174,6 +1409,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showLeftTextBothPB">
+              <property name="toolTip">
+               <string>Show the left text on both screens.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1228,6 +1466,9 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="loadTextLayout">
             <item>
              <widget class="QPushButton" name="loadTextboxLeftPB">
+              <property name="toolTip">
+               <string>Load the left box from a text file (first 10 lines).</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -1241,6 +1482,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="loadTextboxRightPB">
+              <property name="toolTip">
+               <string>Load the right box from a text file (first 10 lines).</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -1273,6 +1517,9 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="clearTextLayout">
             <item>
              <widget class="QPushButton" name="clearLeftTextPB">
+              <property name="toolTip">
+               <string>Clear the left box. The screens do not change.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -1286,6 +1533,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="clearRightTextPB">
+              <property name="toolTip">
+               <string>Clear the right box. The screens do not change.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -1328,6 +1578,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QFontComboBox" name="fontComboBoxRight">
+              <property name="toolTip">
+               <string>Font for the right text.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1337,6 +1590,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightTextColorPB">
+              <property name="toolTip">
+               <string>Choose the background color for the right text.
+The lettering turns black or white to stay readable.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -1359,6 +1616,10 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="rightCustomColorHL">
             <item>
              <widget class="QPushButton" name="rightColorPreset1">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1366,6 +1627,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset2">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1373,6 +1638,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset3">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1380,6 +1649,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset4">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1387,6 +1660,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset5">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1394,6 +1671,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset6">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1401,6 +1682,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset7">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1408,6 +1693,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rightColorPreset8">
+              <property name="toolTip">
+               <string>Use this background color.
+Presets are the first 8 custom colors in the color picker.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -1417,6 +1706,10 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QTextEdit" name="rightTextBox">
+            <property name="toolTip">
+             <string>Text to show. It is resized to fill the screen.
+Press Windows + . (period) to add emoji.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1440,6 +1733,9 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="rightTextShowHL">
             <item>
              <widget class="QPushButton" name="showRightTextMainPB">
+              <property name="toolTip">
+               <string>Show the right text on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1452,6 +1748,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showRightTextAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the right text on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1464,6 +1763,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showRightTextBothPB">
+              <property name="toolTip">
+               <string>Show the right text on both screens.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1510,6 +1812,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QListView" name="rosterTroupeLV">
+            <property name="toolTip">
+             <string>Click a name to add that player to the roster.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Maximum" vsizetype="Expanding">
               <horstretch>0</horstretch>
@@ -1560,6 +1865,10 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QListWidget" name="rosterLW">
+            <property name="toolTip">
+             <string>Players in the order they will be shown.
+Double-click to edit a name. Use / to start a new line.</string>
+            </property>
             <property name="selectionMode">
              <enum>QAbstractItemView::SelectionMode::ExtendedSelection</enum>
             </property>
@@ -1572,6 +1881,9 @@ background-color: rgb(0, 0, 0);</string>
             </property>
             <item>
              <widget class="QLineEdit" name="addPlayerLE">
+              <property name="toolTip">
+               <string>Type a name and press Enter to add a guest player. Use / to start a new line.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1584,6 +1896,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="addPlayerPB">
+              <property name="toolTip">
+               <string>Add the typed name to the roster.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1605,6 +1920,10 @@ background-color: rgb(0, 0, 0);</string>
           </property>
           <item>
            <widget class="QPushButton" name="rosterLeftPB">
+            <property name="toolTip">
+             <string>Put the selected players on the left team.
+This sets their color and background.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1617,6 +1936,10 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="rosterRightPB">
+            <property name="toolTip">
+             <string>Put the selected players on the right team.
+This sets their color and background.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1629,6 +1952,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="rosterDJPB">
+            <property name="toolTip">
+             <string>Make the selected player the DJ. Called after both teams.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1644,6 +1970,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="rosterOfficialPB">
+            <property name="toolTip">
+             <string>Make the selected player the Referee. Called last.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1659,6 +1988,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="movePlayerUpPB">
+            <property name="toolTip">
+             <string>Move the selected player earlier in the order.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1671,6 +2003,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="movePlayerDownPB">
+            <property name="toolTip">
+             <string>Move the selected player later in the order.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1683,6 +2018,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="removePlayerPB">
+            <property name="toolTip">
+             <string>Remove the selected players from the roster.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1695,6 +2033,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="clearRosterPB">
+            <property name="toolTip">
+             <string>Remove everyone from the roster. This does not ask first.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -1738,6 +2079,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QFontComboBox" name="rosterFontCB">
+              <property name="toolTip">
+               <string>Font for all player names.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1787,6 +2131,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QSlider" name="rosterTextSLD">
+            <property name="toolTip">
+             <string>Size of all player names.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -1817,6 +2164,11 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="rosterCallHL">
             <item>
              <widget class="QPushButton" name="rosterCallOnPB">
+              <property name="toolTip">
+               <string>Start of the show: sort into call-on order and select the first player.
+Order: first team, second team, DJ, Referee.
+Then press Show for the first player and Next for each one after.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1829,6 +2181,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rosterOffByPlayerPB">
+              <property name="toolTip">
+               <string>End of the show: alternate one losing player, one winning player, then DJ and Referee.
+Uses the current score. Then press Show, and Next for each player after.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1841,6 +2197,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rosterOffByTeam">
+              <property name="toolTip">
+               <string>End of the show: sort the whole losing team first, then the winners, DJ and Referee.
+Uses the current score. Then press Show, and Next for each player after.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1863,6 +2223,9 @@ background-color: rgb(0, 0, 0);</string>
             </property>
             <item>
              <widget class="QPushButton" name="rosterOnMainPB">
+              <property name="toolTip">
+               <string>Show the selected player on the Main screen. Use this for the first player.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -1881,6 +2244,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rosterOnAuxPB">
+              <property name="toolTip">
+               <string>Show the selected player on the Auxiliary screen. Use this for the first player.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -1903,6 +2269,10 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="rosterNextHL">
             <item>
              <widget class="QPushButton" name="rosterNextOnMainPB">
+              <property name="toolTip">
+               <string>Move to the next player and show them on the Main screen.
+After the last player, it starts again from the top.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1915,6 +2285,10 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="rosterNextOnAuxPB">
+              <property name="toolTip">
+               <string>Move to the next player and show them on the Auxiliary screen.
+After the last player, it starts again from the top.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1942,6 +2316,9 @@ background-color: rgb(0, 0, 0);</string>
            <layout class="QHBoxLayout" name="searchGameHL">
             <item>
              <widget class="QLineEdit" name="gameSearchLE">
+              <property name="toolTip">
+               <string>Type part of a game name to find it.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -1958,7 +2335,12 @@ background-color: rgb(0, 0, 0);</string>
            </layout>
           </item>
           <item>
-           <widget class="QTreeView" name="gamesTreeView"/>
+           <widget class="QTreeView" name="gamesTreeView">
+            <property name="toolTip">
+             <string>Double-click a game to add it to the list.
+Double-click a category to add every game in it.</string>
+            </property>
+           </widget>
           </item>
           <item>
            <widget class="QTextEdit" name="gameDescriptionTE">
@@ -2012,6 +2394,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="gameMoveUpPB">
+            <property name="toolTip">
+             <string>Move the selected game up.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -2019,6 +2404,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="gameMoveDownPB">
+            <property name="toolTip">
+             <string>Move the selected game down.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -2026,6 +2414,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="gametoListPB">
+            <property name="toolTip">
+             <string>Add the selected game, or every game in the selected category, to the list.</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>50</width>
@@ -2044,6 +2435,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="removeGamePB">
+            <property name="toolTip">
+             <string>Remove the selected game from the list.</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>50</width>
@@ -2062,6 +2456,9 @@ background-color: rgb(0, 0, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="removeAllGamesPB">
+            <property name="toolTip">
+             <string>Remove every game from the list. This does not ask first.</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>50</width>
@@ -2096,12 +2493,19 @@ background-color: rgb(0, 0, 0);</string>
         <item>
          <layout class="QVBoxLayout" name="gameListVL">
           <item>
-           <widget class="QListWidget" name="gamesLW"/>
+           <widget class="QListWidget" name="gamesLW">
+            <property name="toolTip">
+             <string>Games for this show. Select one to preview its slide.</string>
+            </property>
+           </widget>
           </item>
           <item>
            <layout class="QHBoxLayout" name="addGameHL">
             <item>
              <widget class="QLineEdit" name="addGameLE">
+              <property name="toolTip">
+               <string>Type a game that is not in the library and press Enter.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2114,6 +2518,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="addGamePB">
+              <property name="toolTip">
+               <string>Add the typed game to the list.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2147,6 +2554,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QFontComboBox" name="gameTextFontCB">
+              <property name="toolTip">
+               <string>Font for the game name.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2156,6 +2566,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="gameTextColorPB">
+              <property name="toolTip">
+               <string>Choose the color of the game name.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2207,6 +2620,9 @@ background-color: rgb(0, 0, 0);</string>
             </item>
             <item>
              <widget class="QSlider" name="gameTextSLD">
+              <property name="toolTip">
+               <string>Size of the game name.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>0</width>
@@ -2249,6 +2665,9 @@ background-color: rgb(0, 0, 0);</string>
               </item>
               <item>
                <widget class="QComboBox" name="secsPerGameWhamCB">
+                <property name="toolTip">
+                 <string>Seconds each game stays up during a Whammy.</string>
+                </property>
                 <property name="sizePolicy">
                  <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                   <horstretch>0</horstretch>
@@ -2303,6 +2722,9 @@ background-color: rgb(0, 0, 0);</string>
               </item>
               <item>
                <widget class="QSpinBox" name="gameWhammysSB">
+                <property name="toolTip">
+                 <string>How many games flash by before the Whammy stops.</string>
+                </property>
                 <property name="font">
                  <font>
                   <pointsize>12</pointsize>
@@ -2318,6 +2740,9 @@ background-color: rgb(0, 0, 0);</string>
               </item>
               <item>
                <widget class="QPushButton" name="gameWhammyPB">
+                <property name="toolTip">
+                 <string>Pick a random game from the list, flashing through choices on the Main screen.</string>
+                </property>
                 <property name="font">
                  <font>
                   <family>Segoe UI</family>
@@ -2344,6 +2769,9 @@ background-color: rgb(255, 255, 0);</string>
            <layout class="QHBoxLayout" name="gameToMonitorHL">
             <item>
              <widget class="QPushButton" name="loadBackgroundPB">
+              <property name="toolTip">
+               <string>Choose the frame shown behind the game name. It is remembered.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2356,6 +2784,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="gameToMainShowPB">
+              <property name="toolTip">
+               <string>Show the selected game on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2368,6 +2799,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="gameToAuxShowPB">
+              <property name="toolTip">
+               <string>Show the selected game on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2380,6 +2814,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="nextGameAuxPB">
+              <property name="toolTip">
+               <string>Move to the next game and show it on the Auxiliary screen.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2448,6 +2885,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QFontComboBox" name="thingFontFCB">
+              <property name="toolTip">
+               <string>Font used when Thingz are shown.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -2466,6 +2906,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QLineEdit" name="thingNameTxt">
+            <property name="toolTip">
+             <string>Type a thing and press Enter. The team switches automatically for the next one.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2478,6 +2921,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QListWidget" name="thingzListLW">
+            <property name="toolTip">
+             <string>Select a thing to edit its substitutions. Double-click to fix its name.</string>
+            </property>
             <property name="currentRow">
              <number>-1</number>
             </property>
@@ -2487,6 +2933,9 @@ background-color: rgb(255, 255, 0);</string>
            <layout class="QHBoxLayout" name="thingzShowHL">
             <item>
              <widget class="QPushButton" name="showThingzMainPB">
+              <property name="toolTip">
+               <string>Show the whole list on the Main screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2505,6 +2954,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showThingzAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the whole list on the Auxiliary screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2523,6 +2975,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showThingzBothPB">
+              <property name="toolTip">
+               <string>Show the whole list on both screens.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2547,6 +3002,9 @@ background-color: rgb(255, 255, 0);</string>
          <layout class="QVBoxLayout" name="thingzEditVL">
           <item>
            <widget class="QPushButton" name="addThingPB">
+            <property name="toolTip">
+             <string>Add the typed thing. The team switches automatically for the next one.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2559,6 +3017,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="toggleTeamPB">
+            <property name="toolTip">
+             <string>Move the selected thing to the other team.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2571,6 +3032,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="nextThingMainPB">
+            <property name="toolTip">
+             <string>Move to the next thing and show it on the Main screen.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2583,6 +3047,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="nextThingAuxPB">
+            <property name="toolTip">
+             <string>Move to the next thing and show it on the Auxiliary screen.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2595,6 +3062,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="reverseThingzListPB">
+            <property name="toolTip">
+             <string>Turn the list upside down, for games like "Twelve Days of" that count down.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2623,6 +3093,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="thingzMoveUpPB">
+            <property name="toolTip">
+             <string>Move the selected thing up.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -2647,6 +3120,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="thingzMoveDownPB">
+            <property name="toolTip">
+             <string>Move the selected thing down.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -2672,6 +3148,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="removeThingPB">
+            <property name="toolTip">
+             <string>Remove the selected thing.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2684,6 +3163,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="clearThingzPB">
+            <property name="toolTip">
+             <string>Remove every thing. Asks you to confirm.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2709,6 +3191,9 @@ background-color: rgb(255, 255, 0);</string>
             <layout class="QHBoxLayout" name="thingColorHL">
              <item>
               <widget class="QRadioButton" name="leftThingTeamRB">
+               <property name="toolTip">
+                <string>The next thing you add belongs to the left team.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -2727,6 +3212,9 @@ background-color: rgb(255, 255, 0);</string>
              </item>
              <item>
               <widget class="QRadioButton" name="rightThingTeamRB">
+               <property name="toolTip">
+                <string>The next thing you add belongs to the right team.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -2763,6 +3251,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPlainTextEdit" name="thingTextEdit">
+            <property name="toolTip">
+             <string>Substitutions for the selected thing.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -2777,6 +3268,9 @@ background-color: rgb(255, 255, 0);</string>
            <layout class="QHBoxLayout" name="thingzShowHL_2">
             <item>
              <widget class="QPushButton" name="showThingMainPB">
+              <property name="toolTip">
+               <string>Show the selected thing and its substitutions on the Main screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2795,6 +3289,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showThingAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the selected thing and its substitutions on the Auxiliary screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2813,6 +3310,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showThingBothPB">
+              <property name="toolTip">
+               <string>Show the selected thing and its substitutions on both screens.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -2883,6 +3383,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QLineEdit" name="mediaSearchTagsLE">
+            <property name="toolTip">
+             <string>Search by words in the file name. Part of a word is enough.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -2927,6 +3430,10 @@ background-color: rgb(255, 255, 0);</string>
             </property>
             <item>
              <widget class="QCheckBox" name="allMediaTagsCB">
+              <property name="toolTip">
+               <string>Ticked: files must match every word.
+Unticked: files can match any word.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3020,6 +3527,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="setMediaLibraryPB">
+              <property name="toolTip">
+               <string>Choose the folder to search for images. Folders inside it are included.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3108,10 +3618,17 @@ background-color: rgb(255, 255, 0);</string>
              </widget>
             </item>
             <item>
-             <widget class="QLineEdit" name="mediaSearchOverlayLE"/>
+             <widget class="QLineEdit" name="mediaSearchOverlayLE">
+              <property name="toolTip">
+               <string>Text to show on top of the image.</string>
+              </property>
+             </widget>
             </item>
             <item>
              <widget class="QFontComboBox" name="mediaSearchtOverlayFB">
+              <property name="toolTip">
+               <string>Font for the text on top of the image.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3135,6 +3652,9 @@ background-color: rgb(255, 255, 0);</string>
             </property>
             <item>
              <widget class="QSlider" name="mediaSearchtOverlayColorSLD">
+              <property name="toolTip">
+               <string>Size of the text on top of the image.</string>
+              </property>
               <property name="minimum">
                <number>10</number>
               </property>
@@ -3160,6 +3680,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="mediaSearchtOverlayColorPB">
+              <property name="toolTip">
+               <string>Choose the color of the text on top of the image.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3172,6 +3695,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="mediaSearchtOverlayClearPB">
+              <property name="toolTip">
+               <string>Clear the preview and its text. The screens do not change.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3269,6 +3795,9 @@ background-color: rgb(255, 255, 0);</string>
             </property>
             <item>
              <widget class="QPushButton" name="searchToMainShowPB">
+              <property name="toolTip">
+               <string>Show the previewed image and its text on the Main screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3287,6 +3816,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="searchToAuxShowPB">
+              <property name="toolTip">
+               <string>Show the previewed image and its text on the Auxiliary screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3305,6 +3837,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="searchtoSlideShowPB">
+              <property name="toolTip">
+               <string>Add the selected image to the list on the Slide Show tab.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3323,6 +3858,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="setGameToImagePB">
+              <property name="toolTip">
+               <string>Use this image as the frame behind game names on the Games tab.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3416,6 +3954,9 @@ background-color: rgb(255, 255, 0);</string>
            <layout class="QHBoxLayout" name="imageMoveButtonsHL">
             <item>
              <widget class="QPushButton" name="addSlidePB">
+              <property name="toolTip">
+               <string>Add the file selected in the folder list to the slide show.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3434,6 +3975,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="setGameToSlidePB">
+              <property name="toolTip">
+               <string>Use the image selected in the folder list as the frame behind game names on the Games tab.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3457,6 +4001,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QSpinBox" name="slideShowSecondSB">
+              <property name="toolTip">
+               <string>Seconds each slide stays up. Videos play to the end.</string>
+              </property>
               <property name="buttonSymbols">
                <enum>QAbstractSpinBox::ButtonSymbols::PlusMinus</enum>
               </property>
@@ -3473,6 +4020,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowRestartPB">
+              <property name="toolTip">
+               <string>Go to the first slide.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3480,6 +4030,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowRewindPB">
+              <property name="toolTip">
+               <string>Go back one slide.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3487,6 +4040,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowPlayPB">
+              <property name="toolTip">
+               <string>Start the slide show from the beginning, or carry on if it is paused.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3494,6 +4050,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowPausePB">
+              <property name="toolTip">
+               <string>Pause the slide show. Press Play to carry on.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3501,6 +4060,10 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowStopPB">
+              <property name="toolTip">
+               <string>Stop the slide show or promos.
+Until you do, slides will keep replacing whatever else you show.</string>
+              </property>
               <property name="autoFillBackground">
                <bool>false</bool>
               </property>
@@ -3514,6 +4077,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowForwardPB">
+              <property name="toolTip">
+               <string>Go to the next slide now.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3521,6 +4087,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="slideShowSkipPB">
+              <property name="toolTip">
+               <string>Go to the last slide.</string>
+              </property>
               <property name="text">
                <string/>
               </property>
@@ -3544,6 +4113,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QComboBox" name="secsPerWhamCB">
+              <property name="toolTip">
+               <string>Seconds each slide stays up during a Whammy.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3598,6 +4170,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QSpinBox" name="whammysSB">
+              <property name="toolTip">
+               <string>How many slides flash by before the Whammy stops.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3613,6 +4188,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="whammyPB">
+              <property name="toolTip">
+               <string>Pick a random slide from the list, flashing through choices on the Main screen.</string>
+              </property>
               <property name="font">
                <font>
                 <family>Segoe UI</family>
@@ -3639,6 +4217,9 @@ background-color: rgb(255, 255, 0);</string>
          <layout class="QVBoxLayout" name="slideListVL">
           <item>
            <widget class="QListWidget" name="slideListLW">
+            <property name="toolTip">
+             <string>Click a slide to preview it. Double-click to show it on the Main screen.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Expanding">
               <horstretch>0</horstretch>
@@ -3651,6 +4232,9 @@ background-color: rgb(255, 255, 0);</string>
            <layout class="QHBoxLayout" name="slideDisplayControlsHL">
             <item>
              <widget class="QPushButton" name="showSlideMainPB">
+              <property name="toolTip">
+               <string>Show the selected slide on the Main screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3669,6 +4253,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showSlideAuxiliaryPB">
+              <property name="toolTip">
+               <string>Show the selected slide on the Auxiliary screen.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Maximum">
                 <horstretch>0</horstretch>
@@ -3687,6 +4274,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="showSlideBothPB">
+              <property name="toolTip">
+               <string>Show the selected slide on both screens.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -3711,6 +4301,9 @@ background-color: rgb(255, 255, 0);</string>
          <layout class="QVBoxLayout" name="slideListControlsVL">
           <item>
            <widget class="QPushButton" name="slideMoveUpPB">
+            <property name="toolTip">
+             <string>Move the selected slide up.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3723,6 +4316,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="slideMoveDownPB">
+            <property name="toolTip">
+             <string>Move the selected slide down.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3735,6 +4331,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="removeSlidePB">
+            <property name="toolTip">
+             <string>Remove the selected slide from the list. The file is not deleted.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3747,6 +4346,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="clearSlideShowPB">
+            <property name="toolTip">
+             <string>Clear the slide list. No files are deleted.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3759,6 +4361,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="loadSlideShowPB">
+            <property name="toolTip">
+             <string>Open a saved slide show.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3771,6 +4376,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="saveSlideShowPB">
+            <property name="toolTip">
+             <string>Save this list as a slide show.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3783,6 +4391,10 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="startPromosPB">
+            <property name="toolTip">
+             <string>Play everything in the promos folder until you press Stop.
+Choose the folder in Preferences.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3842,6 +4454,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QLineEdit" name="soundSearchTagsLE">
+            <property name="toolTip">
+             <string>Search by words in the file name. Part of a word is enough.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -3874,6 +4489,10 @@ background-color: rgb(255, 255, 0);</string>
             </property>
             <item>
              <widget class="QCheckBox" name="allsoundTagsCB">
+              <property name="toolTip">
+               <string>Ticked: files must match every word.
+Unticked: files can match any word.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3886,6 +4505,11 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QCheckBox" name="soundSearchSFXCB">
+              <property name="toolTip">
+               <string>Play sound effects over the music.
+Lists only sound effect files, and Stop then stops the effects, not the music.
+Untick to control the music again.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3974,6 +4598,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="setSoundLibraryPB">
+              <property name="toolTip">
+               <string>Choose the folder to search for sounds. Folders inside it are included.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -3988,6 +4615,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QListView" name="soundSearchResultsLV">
+            <property name="toolTip">
+             <string>Double-click to play.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="MinimumExpanding">
               <horstretch>0</horstretch>
@@ -4026,6 +4656,9 @@ background-color: rgb(255, 255, 0);</string>
             </property>
             <item>
              <widget class="QPushButton" name="soundPlayPB">
+              <property name="toolTip">
+               <string>Play the selected sound, or resume if the music is paused.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -4044,6 +4677,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="soundPausePB">
+              <property name="toolTip">
+               <string>Pause the music. Press again to resume.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -4062,6 +4698,10 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="soundStopPB">
+              <property name="toolTip">
+               <string>Stop the music.
+While SFX Mode is on, this stops the sound effects instead.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -4080,6 +4720,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QPushButton" name="soundFadePB">
+              <property name="toolTip">
+               <string>Fade the music out, then stop.</string>
+              </property>
               <property name="minimumSize">
                <size>
                 <width>50</width>
@@ -4113,6 +4756,9 @@ background-color: rgb(255, 255, 0);</string>
             </item>
             <item>
              <widget class="QSpinBox" name="fadeTimeSB">
+              <property name="toolTip">
+               <string>Seconds the fade takes.</string>
+              </property>
               <property name="font">
                <font>
                 <pointsize>12</pointsize>
@@ -4133,6 +4779,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QSlider" name="soundVolumeSL">
+            <property name="toolTip">
+             <string>Volume of the music and videos.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4180,6 +4829,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="soundMoveUpPB">
+            <property name="toolTip">
+             <string>Move the selected sound up the queue.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -4187,6 +4839,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="soundMoveDownPB">
+            <property name="toolTip">
+             <string>Move the selected sound down the queue.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -4207,6 +4862,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="soundAddToListPB">
+            <property name="toolTip">
+             <string>Add the selected search result to the queue.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -4214,6 +4872,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="soundRemoveFromListPB">
+            <property name="toolTip">
+             <string>Remove the selected sound from the queue. The file is not deleted.</string>
+            </property>
             <property name="text">
              <string/>
             </property>
@@ -4290,6 +4951,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QListWidget" name="soundQueueLW">
+            <property name="toolTip">
+             <string>Double-click a sound to play only that one. Press Play Queue to play them all.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Minimum">
               <horstretch>0</horstretch>
@@ -4315,6 +4979,9 @@ background-color: rgb(255, 255, 0);</string>
          <layout class="QVBoxLayout" name="soundSearchButtonsVL">
           <item>
            <widget class="QPushButton" name="loadSoundQueuePB">
+            <property name="toolTip">
+             <string>Replace the queue with a saved queue or SoundFX palette.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4327,6 +4994,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="saveSoundQueuePB">
+            <property name="toolTip">
+             <string>Save this queue to use again.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4339,6 +5009,10 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="saveSoundFXPallettePB">
+            <property name="toolTip">
+             <string>Save this queue as a set of buttons for the SoundFX tab.
+Only WAV and AIFF files will work there.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4351,6 +5025,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="clearSoundQueuePB">
+            <property name="toolTip">
+             <string>Empty the queue. Asks you to confirm.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4363,6 +5040,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="playlistPlayPB">
+            <property name="toolTip">
+             <string>Play the whole queue from the top.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4375,6 +5055,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QCheckBox" name="shuffleCB">
+            <property name="toolTip">
+             <string>Mix up the queue each time you press Play Queue.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -4441,6 +5124,10 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QComboBox" name="soundPalettesCB">
+            <property name="toolTip">
+             <string>Choose which set of sounds is on the buttons.
+Make new sets on the Music tab with Save as SoundFX.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4480,6 +5167,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QSlider" name="soundFXVolumeHS">
+            <property name="toolTip">
+             <string>Volume of sound effects. The music volume is separate.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Expanding" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4508,6 +5198,9 @@ background-color: rgb(255, 255, 0);</string>
           </item>
           <item>
            <widget class="QPushButton" name="sfxStopAllPB">
+            <property name="toolTip">
+             <string>Stop every sound effect. The music keeps playing.</string>
+            </property>
             <property name="minimumSize">
              <size>
               <width>100</width>
@@ -4547,6 +5240,10 @@ QPushButton:pressed {
           </property>
           <item row="1" column="4">
            <widget class="QPushButton" name="soundFXPB10">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4571,6 +5268,10 @@ QPushButton:pressed {
           </item>
           <item row="5" column="4">
            <widget class="QPushButton" name="soundFXPB30">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -4583,6 +5284,10 @@ QPushButton:pressed {
           </item>
           <item row="3" column="3">
            <widget class="QPushButton" name="soundFXPB19">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4607,6 +5312,10 @@ QPushButton:pressed {
           </item>
           <item row="3" column="1">
            <widget class="QPushButton" name="soundFXPB17">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4631,6 +5340,10 @@ QPushButton:pressed {
           </item>
           <item row="2" column="1">
            <widget class="QPushButton" name="soundFXPB12">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4655,6 +5368,10 @@ QPushButton:pressed {
           </item>
           <item row="0" column="0">
            <widget class="QPushButton" name="soundFXPB1">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4679,6 +5396,10 @@ QPushButton:pressed {
           </item>
           <item row="4" column="3">
            <widget class="QPushButton" name="soundFXPB24">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4703,6 +5424,10 @@ QPushButton:pressed {
           </item>
           <item row="3" column="4">
            <widget class="QPushButton" name="soundFXPB20">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4727,6 +5452,10 @@ QPushButton:pressed {
           </item>
           <item row="5" column="2">
            <widget class="QPushButton" name="soundFXPB28">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -4739,6 +5468,10 @@ QPushButton:pressed {
           </item>
           <item row="2" column="4">
            <widget class="QPushButton" name="soundFXPB15">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4763,6 +5496,10 @@ QPushButton:pressed {
           </item>
           <item row="1" column="2">
            <widget class="QPushButton" name="soundFXPB8">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4787,6 +5524,10 @@ QPushButton:pressed {
           </item>
           <item row="1" column="0">
            <widget class="QPushButton" name="soundFXPB6">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4811,6 +5552,10 @@ QPushButton:pressed {
           </item>
           <item row="1" column="3">
            <widget class="QPushButton" name="soundFXPB9">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4835,6 +5580,10 @@ QPushButton:pressed {
           </item>
           <item row="1" column="1">
            <widget class="QPushButton" name="soundFXPB7">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4859,6 +5608,10 @@ QPushButton:pressed {
           </item>
           <item row="4" column="4">
            <widget class="QPushButton" name="soundFXPB25">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4883,6 +5636,10 @@ QPushButton:pressed {
           </item>
           <item row="3" column="0">
            <widget class="QPushButton" name="soundFXPB16">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4907,6 +5664,10 @@ QPushButton:pressed {
           </item>
           <item row="4" column="1">
            <widget class="QPushButton" name="soundFXPB22">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4931,6 +5692,10 @@ QPushButton:pressed {
           </item>
           <item row="5" column="1">
            <widget class="QPushButton" name="soundFXPB27">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -4943,6 +5708,10 @@ QPushButton:pressed {
           </item>
           <item row="0" column="4">
            <widget class="QPushButton" name="soundFXPB5">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4967,6 +5736,10 @@ QPushButton:pressed {
           </item>
           <item row="0" column="3">
            <widget class="QPushButton" name="soundFXPB4">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -4991,6 +5764,10 @@ QPushButton:pressed {
           </item>
           <item row="3" column="2">
            <widget class="QPushButton" name="soundFXPB18">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5015,6 +5792,10 @@ QPushButton:pressed {
           </item>
           <item row="5" column="0">
            <widget class="QPushButton" name="soundFXPB26">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -5027,6 +5808,10 @@ QPushButton:pressed {
           </item>
           <item row="4" column="0">
            <widget class="QPushButton" name="soundFXPB21">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5051,6 +5836,10 @@ QPushButton:pressed {
           </item>
           <item row="0" column="2">
            <widget class="QPushButton" name="soundFXPB3">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5075,6 +5864,10 @@ QPushButton:pressed {
           </item>
           <item row="0" column="1">
            <widget class="QPushButton" name="soundFXPB2">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5099,6 +5892,10 @@ QPushButton:pressed {
           </item>
           <item row="2" column="3">
            <widget class="QPushButton" name="soundFXPB14">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5123,6 +5920,10 @@ QPushButton:pressed {
           </item>
           <item row="4" column="2">
            <widget class="QPushButton" name="soundFXPB23">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5147,6 +5948,10 @@ QPushButton:pressed {
           </item>
           <item row="2" column="0">
            <widget class="QPushButton" name="soundFXPB11">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5171,6 +5976,10 @@ QPushButton:pressed {
           </item>
           <item row="5" column="3">
            <widget class="QPushButton" name="soundFXPB29">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>16</pointsize>
@@ -5183,6 +5992,10 @@ QPushButton:pressed {
           </item>
           <item row="2" column="2">
            <widget class="QPushButton" name="soundFXPB13">
+            <property name="toolTip">
+             <string>Click to play. Click again to fade out.
+Click once more to stop at once.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
               <horstretch>0</horstretch>
@@ -5234,6 +6047,9 @@ QPushButton:pressed {
          <layout class="QVBoxLayout" name="camersVL">
           <item>
            <widget class="QListWidget" name="camerasLW">
+            <property name="toolTip">
+             <string>Click the camera you want to use.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
               <horstretch>0</horstretch>
@@ -5244,6 +6060,9 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="cameraStartPB">
+            <property name="toolTip">
+             <string>Show the camera in the place chosen under Display.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -5262,6 +6081,9 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="cameraStopPB">
+            <property name="toolTip">
+             <string>Stop the camera and clear its screen.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Minimum" vsizetype="Fixed">
               <horstretch>0</horstretch>
@@ -5293,6 +6115,9 @@ QPushButton:pressed {
             <layout class="QVBoxLayout" name="videoShowVL">
              <item>
               <widget class="QRadioButton" name="videoPreviewRB">
+               <property name="toolTip">
+                <string>Play here only, where the audience cannot see it.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5314,6 +6139,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QRadioButton" name="videoOnMainRB">
+               <property name="toolTip">
+                <string>Play on the Main screen. Choose before pressing Play.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5332,6 +6160,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QRadioButton" name="videoOnAuxRB">
+               <property name="toolTip">
+                <string>Play on the Auxiliary screen. Choose before pressing Play.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5355,6 +6186,9 @@ QPushButton:pressed {
            <layout class="QVBoxLayout" name="videoControlsVL">
             <item>
              <widget class="QPushButton" name="loadVideoPB">
+              <property name="toolTip">
+               <string>Choose a video file.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -5373,6 +6207,9 @@ QPushButton:pressed {
             </item>
             <item>
              <widget class="QPushButton" name="videoPlayPB">
+              <property name="toolTip">
+               <string>Play the video, or resume if it is paused.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -5386,6 +6223,9 @@ QPushButton:pressed {
             </item>
             <item>
              <widget class="QPushButton" name="videoPausePB">
+              <property name="toolTip">
+               <string>Pause the video.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -5399,6 +6239,9 @@ QPushButton:pressed {
             </item>
             <item>
              <widget class="QPushButton" name="videoStopPB">
+              <property name="toolTip">
+               <string>Stop the video.</string>
+              </property>
               <property name="sizePolicy">
                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
                 <horstretch>0</horstretch>
@@ -5437,6 +6280,9 @@ QPushButton:pressed {
             <layout class="QVBoxLayout" name="presetsVL">
              <item>
               <widget class="QPushButton" name="colorLeftPB">
+               <property name="toolTip">
+                <string>Choose the left team color.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5452,6 +6298,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="graphicLeftPB">
+               <property name="toolTip">
+                <string>Choose the roster background for the left team (GIF or WEBP).</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5464,6 +6313,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="colorRightPB">
+               <property name="toolTip">
+                <string>Choose the right team color.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5476,6 +6328,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="graphicRightPB">
+               <property name="toolTip">
+                <string>Choose the roster background for the right team (GIF or WEBP).</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5488,6 +6343,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="graphicDJPB">
+               <property name="toolTip">
+                <string>Choose the roster background for the DJ (GIF or WEBP).</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5500,6 +6358,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="graphicOfficialPB">
+               <property name="toolTip">
+                <string>Choose the roster background for the Referee (GIF or WEBP).</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5512,6 +6373,10 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="rosterSetTroupePB">
+               <property name="toolTip">
+                <string>Choose the CSV file of players for the Roster tab.
+Columns: last name, first name, nickname. The first row is a header.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5524,6 +6389,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QCheckBox" name="leftTeamFirstCB">
+               <property name="toolTip">
+                <string>Call the left team on first. Also decides who goes first when calling off a tie.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -5620,6 +6488,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton1">
+               <property name="toolTip">
+                <string>Name shown on hot button 1.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5633,6 +6504,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt1">
+               <property name="toolTip">
+                <string>Image shown by hot button 1.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5640,6 +6514,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB1">
+               <property name="toolTip">
+                <string>Choose the image for hot button 1.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5658,6 +6535,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton2">
+               <property name="toolTip">
+                <string>Name shown on hot button 2.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5671,6 +6551,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt2">
+               <property name="toolTip">
+                <string>Image shown by hot button 2.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5678,6 +6561,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB2">
+               <property name="toolTip">
+                <string>Choose the image for hot button 2.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5696,6 +6582,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton3">
+               <property name="toolTip">
+                <string>Name shown on hot button 3.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5709,6 +6598,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt3">
+               <property name="toolTip">
+                <string>Image shown by hot button 3.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5716,6 +6608,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB3">
+               <property name="toolTip">
+                <string>Choose the image for hot button 3.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5734,6 +6629,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton4">
+               <property name="toolTip">
+                <string>Name shown on hot button 4.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5747,6 +6645,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt4">
+               <property name="toolTip">
+                <string>Image shown by hot button 4.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5754,6 +6655,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB4">
+               <property name="toolTip">
+                <string>Choose the image for hot button 4.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5772,6 +6676,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton5">
+               <property name="toolTip">
+                <string>Name shown on hot button 5.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5785,6 +6692,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt5">
+               <property name="toolTip">
+                <string>Image shown by hot button 5.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5792,6 +6702,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB5">
+               <property name="toolTip">
+                <string>Choose the image for hot button 5.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5810,6 +6723,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton6">
+               <property name="toolTip">
+                <string>Name shown on hot button 6.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5823,6 +6739,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt6">
+               <property name="toolTip">
+                <string>Image shown by hot button 6.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5830,6 +6749,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB6">
+               <property name="toolTip">
+                <string>Choose the image for hot button 6.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5848,6 +6770,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton7">
+               <property name="toolTip">
+                <string>Name shown on hot button 7.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5861,6 +6786,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt7">
+               <property name="toolTip">
+                <string>Image shown by hot button 7.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5868,6 +6796,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB7">
+               <property name="toolTip">
+                <string>Choose the image for hot button 7.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5886,6 +6817,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton8">
+               <property name="toolTip">
+                <string>Name shown on hot button 8.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5899,6 +6833,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt8">
+               <property name="toolTip">
+                <string>Image shown by hot button 8.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5906,6 +6843,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB8">
+               <property name="toolTip">
+                <string>Choose the image for hot button 8.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5924,6 +6864,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="titleHotButton9">
+               <property name="toolTip">
+                <string>Name shown on hot button 9.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5937,6 +6880,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt9">
+               <property name="toolTip">
+                <string>Image shown by hot button 9.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5944,6 +6890,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB9">
+               <property name="toolTip">
+                <string>Choose the image for hot button 9.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -5962,6 +6911,9 @@ QPushButton:pressed {
              </item>
              <item alignment="Qt::AlignmentFlag::AlignLeft">
               <widget class="QLineEdit" name="titleHotButton10">
+               <property name="toolTip">
+                <string>Name shown on hot button 10.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
                  <horstretch>0</horstretch>
@@ -5975,6 +6927,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QLineEdit" name="imageFileTxt10">
+               <property name="toolTip">
+                <string>Image shown by hot button 10.</string>
+               </property>
                <property name="readOnly">
                 <bool>true</bool>
                </property>
@@ -5982,6 +6937,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="selectPB10">
+               <property name="toolTip">
+                <string>Choose the image for hot button 10.</string>
+               </property>
                <property name="text">
                 <string>Select ...</string>
                </property>
@@ -6002,6 +6960,9 @@ QPushButton:pressed {
             <layout class="QVBoxLayout" name="hotButtonListsVL">
              <item>
               <widget class="QPushButton" name="hotButtonLoadPB">
+               <property name="toolTip">
+                <string>Load a saved set of hot buttons. It is loaded again next time ImproTron starts.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -6014,6 +6975,10 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="hotButtonSavePB">
+               <property name="toolTip">
+                <string>Save these hot buttons to a file.
+Load that file once so ImproTron remembers it.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -6026,6 +6991,9 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="hotButtonClearPB">
+               <property name="toolTip">
+                <string>Clear all ten hot buttons. This does not ask first.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -6076,6 +7044,9 @@ QPushButton:pressed {
              </property>
              <item>
               <widget class="QCheckBox" name="copytoAuxCB">
+               <property name="toolTip">
+                <string>Also show slide shows and game Whammys on the Auxiliary screen.</string>
+               </property>
                <property name="font">
                 <font>
                  <pointsize>12</pointsize>
@@ -6111,6 +7082,10 @@ QPushButton:pressed {
                </item>
                <item>
                 <widget class="QSpinBox" name="oscPortSB">
+                 <property name="toolTip">
+                  <string>Port for remote control, such as Companion. Use the same number there.
+Restart ImproTron after changing it.</string>
+                 </property>
                  <property name="sizePolicy">
                   <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
                    <horstretch>0</horstretch>
@@ -6137,6 +7112,10 @@ QPushButton:pressed {
              </item>
              <item>
               <widget class="QPushButton" name="setGamesListPB">
+               <property name="toolTip">
+                <string>Choose the CSV file of games for the Games tab.
+Columns: category, name, description. The first row is a header.</string>
+               </property>
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Preferred" vsizetype="Preferred">
                  <horstretch>0</horstretch>
@@ -6158,6 +7137,9 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="startupImagePB">
+            <property name="toolTip">
+             <string>Choose the image both screens show when ImproTron starts.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -6170,6 +7152,9 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="promosDirPB">
+            <property name="toolTip">
+             <string>Choose the folder the Promos button plays.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -6182,6 +7167,10 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="improtronUnlockPB">
+            <property name="toolTip">
+             <string>Press to unlock the two screens so you can drag them to the right monitors.
+Press again to lock them and remember their places.</string>
+            </property>
             <property name="font">
              <font>
               <pointsize>12</pointsize>
@@ -6202,6 +7191,9 @@ QPushButton:pressed {
           </item>
           <item>
            <widget class="QPushButton" name="aboutPB">
+            <property name="toolTip">
+             <string>Show the version and current settings.</string>
+            </property>
             <property name="sizePolicy">
              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
               <horstretch>0</horstretch>
