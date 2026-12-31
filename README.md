@@ -1,93 +1,213 @@
-## ImproTron
+# ImproTron
 
-ImproTron is Light and Sound software for managing multiple screens, lights, and audio playback, designed primarily for ComedySportz (R) and other Improv Shows. It provides a comprehensive suite of tools to enhance live improvisational performances.
+[![Latest release](https://img.shields.io/github/v/release/guywinterbotham/ImproTron)](https://github.com/guywinterbotham/ImproTron/releases/latest)
+[![License: GPL v2](https://img.shields.io/badge/license-GPL%20v2-blue.svg)](LICENSE)
+![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)
+![Platform: Windows](https://img.shields.io/badge/platform-Windows-lightgrey.svg)
+
+ImproTron runs the screens and sound for live improv shows. One operator uses a single control panel to send scores, images, video, text and timers to two audience monitors, and to play music and sound effects. It was designed primarily for ComedySportz® matches, but works for other improv shows too.
+
+![ImproTron control panel with the Games tab open](docs/control-panel.png)
+
+## Contents
+
+- [Features](#features)
+- [Installation](#installation)
+- [First-time setup](#first-time-setup)
+- [Remote control with OSC](#remote-control-with-osc)
+- [Files and settings](#files-and-settings)
+- [Troubleshooting](#troubleshooting)
+- [Development](#development)
+- [Support](#support)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Features
-The application assumes the theater has Windows running with two additional monitors. The application's features are:
-* Ability to display a scoreboard for two teams. The color and team names are configured and remembered across sessions. There are shortcut buttons to add common score updates.
-* Countdown Timer: A countdown timer can be displayed at any time. A time at which the timer turns red can be set. The timer will continue to count down when hidden.
-* Playback control displays whatever media is playing. Controls looping, play, pause, and stop.
-* Two text windows whose content can be sent to either monitor. Text can be loaded from storage. The color and font can be sent to either monitor.
-* Push images to either monitor. The app provides a basic search capability based on indexing the file name and file extension.
-* Copy images from a browser and paste them to either monitor.
-* Drag and drop images from browser pages or a file manager.
-* Slide Show creation and management. Lists of images can be created by searching or navigating via a file tree. Slide Shows can be used for random selection. Supports images, animations, and movies.
-* Promo Mode: Uses a directory as the source of content for a slide show. This enables a directory to be synced with a cloud service like Dropbox to provide remote management of content. If enabled, the slides will auto-start when the application starts.
-* Playing sounds. Audio file searching is built on the same technique as image searching. In addition, WAV files can be stored as sound effect palettes. Multiple WAV files can be played simultaneously via the SoundFX features.
-* Thingz: List management for a ComedySportz (R) specialty game. Support games with and without substitutions.
-* Webcam integration: A webcam feed can be sent to either monitor or
-* Video File player: Supports multiple video formats. Includes playing the sound.
-* Hotbuttons: Images can be associated with 10 buttons, which will push the image immediately to the main monitor with a left click and auxiliary monitor with a right click.
-* Game Slide Builder: A simple frame can be combined with a database of games to produce slides for each game. Includes a whammy function to select a random game from a list. Frames can be any of the image formats supported. A sample list of games is included.
-* OSC remote control of button pushing, image display, and various modes of audio playback. This allows integration with control applications such as [Companion](https://bitfocus.io/companion), [Touch Portal](https://www.touch-portal.com/), [Elgato](https://www.elgato.com/us/en/p/stream-deck), and [QLC+](https://www.qlcplus.org/). These, in turn, can integrate with other control needs such as light and music service playback. Any control application supporting OSC should integrate. See the help documentation for supported messages. Push Button name lists are available via support. See the help documentation for more.
 
-## Build and install
-Note: A deployment built using pyside6-deploy is available for download.
+**Running the match**
 
-1.  **Prerequisites:**
-    *   Ensure you have Python installed (version 3.12 recommended). You can download it from [python.org](https://www.python.org/).
-    *   This application uses PySide6.
+- **Scoreboard:** two teams with their own names and colors, plus quick-add buttons for common scores.
+- **Countdown timer:** appears over the main monitor, turns red at a time you choose, and keeps running while hidden.
+- **Roster:** introduces players by name and nickname over an animated background, with call-on and call-off ordering.
+- **Games:** builds a slide for each game from a list and a background frame. *Whammy* picks a game at random.
+- **Thingz:** manages the list for the ComedySportz specialty game, with or without substitutions.
 
-2.  **Get the Code:**
-    *   Clone this repository or download the source code.
+**Screens**
 
-3.  **Install Dependencies:**
-    *   Open a terminal or command prompt in the project's root directory.
-    *   Install PySide6 and TinyDB by running:
-        ```bash
-        pip install PySide6 tinydb
-        ```
+- **Images and GIFs:** search your library, paste from a browser, or drag and drop. You can add a text overlay.
+- **Text:** two text boxes, each with its own font and color, that can go to either monitor.
+- **Slide shows:** mix images, animations and video. *Promos* plays whatever is in a chosen folder, which can be synced from a cloud drive.
+- **Video and webcam:** show either one on a monitor or in the control panel preview.
+- **Hot buttons:** ten preset images. Left-click for the main monitor, right-click for the auxiliary.
 
-4.  **Running the Application (from source):**
-    *   Once dependencies are installed, you can run ImproTron from the source code:
-        ```bash
-        python main.py
-        ```
+**Sound**
 
-5.  **(Optional) Building a Standalone Executable:**
-    *   The `main.py` file contains comments with commands that can be used to build a standalone executable using `pyside6-deploy` and related tools. This typically involves steps like:
-        ```bash
-        # First, ensure PySide6 development tools are installed
-        # pip install pyside6-tools 
-        # (or it might be part of the main PySide6 install)
+- **Music:** search, queue, shuffle, loop, fade and start from any point in a track.
+- **Sound effects:** play several at once, over music, from saved palettes or straight from search.
 
-        # Activate your virtual environment if you're using one
-        # e.g., venv\Scripts\activate.bat (Windows) or source venv/bin/activate (Linux/macOS)
+**Remote control**
 
-        # Compile resources and UI files (paths might need adjustment)
-        # pyside6-rcc ImproTronIcons.qrc > ImproTronIcons.py 
-        # pyside6-uic ImproTronControlBoard.ui -o ui_ImproTronControlBoard.py
-        # pyside6-uic ImproTron.ui -o ui_ImproTron.py
-        
-        # Deploy the application using the spec file
-        # pyside6-deploy ImproTron.spec 
-        ```
-    *   Refer to the comments in `main.py` and the [PySide6 documentation](https://doc.qt.io/qtforpython/deployment/index.html) for more details on deployment.
+- Control ImproTron from [Bitfocus Companion](https://bitfocus.io/companion), [QLC+](https://www.qlcplus.org/) or other software that sends [OSC](#remote-control-with-osc) messages.
 
-## Usage
+## Installation
 
-To run ImproTron after installation, navigate to the project's root directory in your terminal or command prompt and execute:
+You need a Windows PC. Two extra monitors are recommended: one main and one auxiliary.
 
-```bash
+1. Download the ZIP file from the [latest release](https://github.com/guywinterbotham/ImproTron/releases/latest).
+2. Unzip it into a folder of your choice.
+3. Run `main.exe`.
+
+A console window opens alongside the application. Leave it open, because closing it closes ImproTron.
+
+Some virus scanners flag the program by mistake. If yours does, check that you downloaded it from this repository's releases page before allowing it.
+
+To run from source instead, see [Development](#development).
+
+## First-time setup
+
+1. Open the **Preferences** tab and choose the team colors and startup image.
+2. Click the **Screen Locations** button to unlock the two display windows, and drag each one to its monitor.
+3. Click the button again to lock them. ImproTron remembers the positions.
+4. On the **Image Search** and **Music** tabs, use **Set Library** to choose your media folders.
+
+Search uses the words in each file name, so descriptive names help. For example, `cat_nope.gif` can be found by searching for `cat`, `nope` or `gif`.
+
+The [User Guide](ImproTronUserGuide.pdf) covers every tab in detail.
+
+## Remote control with OSC
+
+ImproTron listens for OSC messages over UDP on port **9000**. You can change the port in Preferences; restart ImproTron afterward. It only accepts messages from the same computer, so your control software must run on that PC.
+
+| Address | Arguments | Action |
+|---|---|---|
+| `/sound/play` | tags | Play the first matching sound |
+| `/sound/stinger` | tags | Play a random matching sound |
+| `/sound/seek` | seconds, tags | Play the first match from a given time |
+| `/sound/playlist` | file name | Play a saved queue, such as `Playlist.sdq` |
+| `/sound/fade` | seconds | Fade out the music |
+| `/sound/stop` | none needed | Stop the music |
+| `/soundfx/play` | tags | Play a sound effect over anything already playing |
+| `/soundfx/stop` | none needed | Stop all sound effects (does not work in v2.2) |
+| `/media/show` | monitor, tags | Show the first matching image on `main`, `aux` or `both` |
+| `/media/movie` | monitor, full path, loop | Play a video on `main` or `aux`; loop is `1` or `0` |
+| `/button/press` | button ID | Click a control panel button, such as `blackoutBothPB` |
+| `/spinbox/change` | spin box ID, amount | Add to a value; `0` resets it. Scores are `teamScoreLeft` and `teamScoreRight` |
+
+**Tags** are words from the file name, separated by spaces. A file must match every tag, and each tag must be a whole word.
+
+Button and spin box IDs are the widget names in [`ImproTronControlPanel.ui`](ImproTronControlPanel.ui).
+
+## Files and settings
+
+| What | Where |
+|---|---|
+| Lists, palettes and log file | `%LOCALAPPDATA%\ImproTron` |
+| Preferences | Windows registry, under `HKEY_CURRENT_USER\Software\ComedySportz\ImproTron` |
+| Images, sounds and videos | Your Windows Pictures, Music and Videos folders, unless changed |
+
+| File type | Contents |
+|---|---|
+| `.ssh` | Slide show |
+| `.sdq` | Sound queue |
+| `.sfx` | Sound effects palette |
+| `.hbt` | Hot buttons |
+
+Games and troupe lists are CSV files saved as UTF-8. The first row is treated as a header and skipped.
+
+| List | Columns | Sample |
+|---|---|---|
+| Games | Category, Name, Description | [`Games_Database.csv`](Games_Database.csv) |
+| Troupe | Last name, First name, Nickname | [`Troupe.csv`](Troupe.csv) |
+
+Use `/` in a nickname to start a new line.
+
+## Troubleshooting
+
+- **Slow to start:** ImproTron indexes your image and sound folders at startup. Large libraries take longer.
+- **OSC messages do nothing:** check that the port matches in both programs, that both run on the same PC, and that nothing else is using the port.
+- **A file doesn't appear in search:** check that it is inside the library folder and in a supported format.
+- **Anything else:** look in `%LOCALAPPDATA%\ImproTron\improtron_error.log`. When running from source, add `--log-level DEBUG` for more detail.
+
+## Development
+
+ImproTron is written in Python with [PySide6](https://doc.qt.io/qtforpython-6/) (Qt for Python), its only required package. Use Python 3.12 and PySide6 6.10 or later.
+
+### Run from source
+
+In PowerShell:
+
+```powershell
+git clone https://github.com/guywinterbotham/ImproTron.git
+cd ImproTron
+py -3.12 -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install "PySide6>=6.10"
+```
+
+Generate two Python files that are not stored in the repository:
+
+```powershell
+pyside6-uic ImproTron.ui -o ui_ImproTron.py
+pyside6-rcc -g python ImproTronIcons.qrc -o ImproTronIcons.py
+```
+
+Then start the application from the project folder:
+
+```powershell
 python main.py
 ```
 
-For detailed information on all features and how to use them, please refer to the "ImproTronUserGuide.pdf". This guide is typically available on the [project's GitHub releases page](https://github.com/guywinterbotham/ImproTron/releases) or alongside the application if you have a built version.
+Run the matching command again whenever you change `ImproTron.ui` or the icons. `ImproTronControlPanel.ui` is loaded directly and needs no generating.
 
-## Dependencies
+### Project layout
 
-*   **Python 3.12**
-*   **PySide6 v.6.10.0:** This is the core GUI framework used by ImproTron.
-*   **TinyDB:** Used for database functionalities (e.g., media file indexing).
+| File | Purpose |
+|---|---|
+| `main.py` | Starts the application and logging |
+| `ImproTronControlBoard.py` | Connects everything; also handles scores, slide shows, video and webcam |
+| `Improtronics.py` | Audience display windows, hot buttons and sound effect buttons |
+| `text_feature.py`, `games_feature.py`, `roster_feature.py`, `thingz_feature.py`, `media_features.py` | Code for the individual tabs |
+| `monitor_preview.py` | Draws images, animations and text overlays |
+| `MediaFileDatabase.py` | Indexes and searches media files |
+| `osc_server.py` | Receives OSC messages |
+| `settings.py` | Saves and loads preferences |
 
-These should be installed during the [Installation](#installation) process.
+### Build the executable
 
-## License
+Builds use `pyside6-deploy`, which needs the Visual Studio C++ build tools.
 
-This project is licensed under the GNU General Public License Version 2. See the `LICENSE` file for the full license text.
+1. Complete the [Run from source](#run-from-source) steps.
+2. In `ImproTron.spec`, change `python_path` to the Python in your virtual environment.
+3. Open an **x64 Native Tools Command Prompt for VS 2022**, activate the virtual environment, and run:
+
+```bat
+pyside6-deploy -c ImproTron.spec
+```
+
+The result is placed in the `ImproTron.dist` folder.
+
+## Support
+
+Report bugs and request features through [GitHub Issues](https://github.com/guywinterbotham/ImproTron/issues). For a bug, please include:
+
+- what you did, what you expected and what happened
+- your ImproTron version, from **About** on the Preferences tab
+- any relevant lines from the log file
+
+Issues are public, so remove personal details such as names and folder paths first.
 
 ## Contributing
 
-Contributions are welcome! If you have suggestions for improvements or bug fixes, please feel free to:
-1.  Open an issue to discuss the change.
-2.  Fork the repository and submit a pull request with your changes.
+Contributions are welcome. For anything larger than a small fix, please open an issue first to discuss it.
+
+1. Fork the repository and create a branch for your change.
+2. Make the change and try it in the running application. There is no automated test suite yet.
+3. Open a pull request that explains what changed and how you checked it.
+
+You can also help without writing code by sharing game lists or suggesting improvements to the User Guide.
+
+## License
+
+ImproTron is released under the [GNU General Public License v2.0](LICENSE).
+
+ComedySportz is a registered trademark of its owner.
