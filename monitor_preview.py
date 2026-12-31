@@ -37,6 +37,7 @@ class SmartOverlayLabel(QLabel):
         self._source_pixmap = None              # The image before any scaling, so that it can be fitted again
         self._single_loop = single_loop         # Enables an additional event handler to stop the movie after one run
         self._current_buffer = None             # Used for animated content from a drag and drop
+        self.live_page = None                   # A function that draws the whole label, for content that keeps changing
 
         # Force background palette to solid black at initialization
         palette = self.palette()
@@ -117,6 +118,13 @@ class SmartOverlayLabel(QLabel):
             self.background_color =  QColor(background_color)
             self.overlay_color = utilities.team_font(background_color)
 
+        self.update()
+
+    # Let a function draw the label each time it is painted, until something else is shown. It is given the painter
+    # and the label's rectangle. Call update() when there is something new to draw.
+    def set_live_page(self, page):
+        self._clear_asset()
+        self.live_page = page
         self.update()
 
     # Load a background image
@@ -304,6 +312,7 @@ class SmartOverlayLabel(QLabel):
         self._always_stretch = False
         self.stretch = self._auto_fit
 
+        self.live_page = None
         self.background_file = ""
         self.team_text = ""
         self.overlay_text = ""
@@ -438,6 +447,11 @@ class SmartOverlayLabel(QLabel):
 
             rect = self.rect()
             if rect.isEmpty():
+                painter.end()
+                return
+
+            if self.live_page is not None:
+                self.live_page(painter, rect)
                 painter.end()
                 return
 

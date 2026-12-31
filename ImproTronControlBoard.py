@@ -26,6 +26,7 @@ from media_features import MediaFeatures
 from thingz_feature import ThingzFeature
 from roster_feature import RosterFeature
 from recent_images_feature import RecentImagesFeature
+from practice_feature import PracticeFeature
 from monitor_preview import MonitorPreview
 import utilities
 from monitor_preview import SmartOverlayLabel
@@ -132,6 +133,8 @@ class ImproTronControlBoard(QWidget):
                                          self.recent_images_feature.record_data(display, data, name))
             preview.pixmapReceived.connect(lambda pixmap, display=preview.monitor:
                                            self.recent_images_feature.record_pixmap(display, pixmap))
+
+        self.practice_feature = PracticeFeature(self.ui, self._settings, self.mainDisplay, self.auxiliaryDisplay)
 
         # Camera Configuration
         # Wire camera controls
@@ -332,6 +335,8 @@ class ImproTronControlBoard(QWidget):
         self.oscServer.stingerAction.connect(self.media_features.onOSCServerStingerAction)
         self.oscServer.sfxPlayAction.connect(self.media_features.onOSCServerSFXPlayAction)
         self.oscServer.stopAllSFXSignal.connect(self.media_features.onOSCServerSFXStopAllAction)
+        self.oscServer.rapPlayAction.connect(self.practice_feature.onOSCServerRapPlayAction)
+        self.oscServer.rapTempoAction.connect(self.practice_feature.set_tempo)
         self.oscServer.fadeAction.connect(self.media_features.onOSCServerFadeAction)
         self.oscServer.seekAction.connect(self.media_features.onOSCServerSeekAction)
 
@@ -407,6 +412,7 @@ class ImproTronControlBoard(QWidget):
         self.auxiliaryDisplay.shutdown()
         self.oscServer.disconnectOSCServer()
         self.recent_images_feature.shutdown()
+        self.practice_feature.shutdown()
         self.thread.quit()
         self.ui.removeEventFilter(self)
         self.deleteLater()
@@ -437,6 +443,7 @@ class ImproTronControlBoard(QWidget):
         self.ui.teamNameLeft.setStyleSheet(style)
         self.ui.leftThingTeamRB.setStyleSheet(style)
         self.ui.rosterLeftPB.setStyleSheet(style)
+        self.ui.applauseLeftPB.setStyleSheet(style)
 
         # Pass the COLOR object (not the style string) to the modern scoreboard
         self.mainDisplay.colorizeLeftScore(color_selected)
@@ -448,6 +455,7 @@ class ImproTronControlBoard(QWidget):
         self.ui.teamNameRight.setStyleSheet(style)
         self.ui.rightThingTeamRB.setStyleSheet(style)
         self.ui.rosterRightPB.setStyleSheet(style)
+        self.ui.applauseRightPB.setStyleSheet(style)
 
         # Pass the COLOR object (not the style string) to the modern scoreboard
         self.mainDisplay.colorizeRightScore(color_selected)
@@ -537,6 +545,7 @@ class ImproTronControlBoard(QWidget):
         self.auxiliaryDisplay.showLeftTeam(teamName)
         self.ui.leftThingTeamRB.setText(teamName)
         self.ui.rosterLeftPB.setText(teamName)
+        self.ui.applauseLeftPB.setText(teamName)
         self._settings.set_left_team_name(teamName)
 
     @Slot(str)
@@ -545,6 +554,7 @@ class ImproTronControlBoard(QWidget):
         self.auxiliaryDisplay.showRightTeam(teamName)
         self.ui.rightThingTeamRB.setText(teamName)
         self.ui.rosterRightPB.setText(teamName)
+        self.ui.applauseRightPB.setText(teamName)
         self._settings.set_right_team_name(teamName)
 
     # Unlock the Improtron Displays so they can be moved. Lock them to maximize

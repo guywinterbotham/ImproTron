@@ -45,6 +45,12 @@ ImproTron runs the screens and sound for live improv shows. One operator uses a 
 - **Music:** search, queue, shuffle, loop, fade and start from any point in a track.
 - **Sound effects:** play several at once, over music, from saved palettes or straight from search.
 
+**Practice tools**
+
+- **Loudness meter:** shows performers whether they are too quiet, good or too loud, using any audio input, such as one from the sound board.
+- **Applause vote:** measures the cheering for each team.
+- **Rap:** plays one of several beats at any tempo with a count-in and bar counter, with rhymes for a word if you want them.
+
 **Remote control**
 
 - Control ImproTron from [Bitfocus Companion](https://bitfocus.io/companion), [QLC+](https://www.qlcplus.org/) or other software that sends [OSC](#remote-control-with-osc) messages.
@@ -88,6 +94,8 @@ ImproTron listens for OSC messages over UDP on port **9000**. You can change the
 | `/sound/stop` | none needed | Stop the music |
 | `/soundfx/play` | tags | Play a sound effect over anything already playing |
 | `/soundfx/stop` | none needed | Stop all sound effects (does not work in v2.2) |
+| `/rap/play` | beat number, beats a minute | Start a rap beat from its count-in. Leave out the second number to use the beat's own tempo. Beat numbers are in the Beat list on the Utilities tab |
+| `/rap/tempo` | beats a minute | Change the tempo, from 60 to 160, without stopping the beat |
 | `/media/show` | monitor, tags | Show the first matching image on `main`, `aux` or `both` |
 | `/media/movie` | monitor, full path, loop | Play a video on `main` or `aux`; loop is `1` or `0` |
 | `/button/press` | button ID | Click a control panel button, such as `blackoutBothPB` |
@@ -166,11 +174,14 @@ Run the matching command again whenever you change `ImproTron.ui` or the icons. 
 | `main.py` | Starts the application and logging |
 | `ImproTronControlBoard.py` | Connects everything; also handles scores, slide shows, video and webcam |
 | `Improtronics.py` | Audience display windows, hot buttons and sound effect buttons |
-| `text_feature.py`, `games_feature.py`, `roster_feature.py`, `thingz_feature.py`, `media_features.py` | Code for the individual tabs |
+| `text_feature.py`, `games_feature.py`, `roster_feature.py`, `thingz_feature.py`, `media_features.py`, `practice_feature.py` | Code for the individual tabs |
 | `monitor_preview.py` | Draws images, animations and text overlays |
+| `practice_audio.py` | Sound level measuring and rap beat playback |
+| `rap_beats.py` | The rap beats, and the drums and instruments that play them |
 | `MediaFileDatabase.py` | Indexes and searches media files |
 | `osc_server.py` | Receives OSC messages |
 | `settings.py` | Saves and loads preferences |
+| `rhymes.txt` | Rhyming words for the Rap tool |
 
 ### Build the executable
 
@@ -211,3 +222,5 @@ You can also help without writing code by sharing game lists or suggesting impro
 ImproTron is released under the [GNU General Public License v2.0](LICENSE).
 
 ComedySportz is a registered trademark of its owner.
+
+`rhymes.txt` is based on the CMU Pronouncing Dictionary and SCOWL. Their license notices are at the top of that file.

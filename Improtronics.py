@@ -269,6 +269,11 @@ class ImproTron(QMainWindow):
         self.blackout() # Clears the display
         self.ui.textDisplay.set_background(file_name)
 
+    # Show something that keeps changing, drawn by a function. See SmartOverlayLabel.set_live_page.
+    def show_live_page(self, page):
+        self.blackout() # Clears the display and sets it to the current tab
+        self.ui.textDisplay.set_live_page(page)
+
     # The file being shown, or an empty string if it is something else such as a score, text or video
     def current_media(self) -> str:
         if self.ui.stackedWidget.currentWidget() is not self.ui.displayText:

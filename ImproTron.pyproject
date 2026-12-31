@@ -16,6 +16,9 @@
         "osc_server.py",
         "ui_ImproTron.py",
         "roster_feature.py",
-        "recent_images_feature.py"
+        "recent_images_feature.py",
+        "practice_audio.py",
+        "practice_feature.py",
+        "rap_beats.py"
     ]
 }

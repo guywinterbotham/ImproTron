@@ -35,7 +35,10 @@ class Settings:
         'officialGraphic': "",
         'djGraphic': "",
         'rosterTextSize': 10,
-        'leftTeamFirst' : False
+        'leftTeamFirst' : False,
+        'soundInput': "",
+        'goodSoundLevel': -26.0,
+        'rapVolume': 70
     }
 
     def __init__(self):
@@ -239,6 +242,25 @@ class Settings:
     def get_troupe_file(self):
         path = self._get('troupeFile')
         return path if QFileInfo(path).exists() else self.DEFAULTS['troupeFile']
+
+    # Practice tools
+    def set_sound_input(self, name):
+        self._set('soundInput', name)
+
+    def get_sound_input(self):
+        return self._get('soundInput')
+
+    def set_good_sound_level(self, level: float):
+        self._set('goodSoundLevel', level)
+
+    def get_good_sound_level(self):
+        return float(self._get('goodSoundLevel'))
+
+    def set_rap_volume(self, volume: int):
+        self._set('rapVolume', volume)
+
+    def get_rap_volume(self):
+        return int(self._get('rapVolume'))
 
     # Assorted Settings
 

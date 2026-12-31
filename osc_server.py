@@ -18,6 +18,8 @@ OSC_SPINBOX_CHANGE = "/spinbox/change"
 OSC_BUTTON_PRESS = "/button/press"
 OSC_SFX_PLAY = "/soundfx/play"
 OSC_SFX_STOP = "/soundfx/stop"
+OSC_RAP_PLAY = "/rap/play"
+OSC_RAP_TEMPO = "/rap/tempo"
 
 class OSCServer(QObject):
     buttonAction = Signal(str)
@@ -29,6 +31,8 @@ class OSCServer(QObject):
     stingerAction = Signal(str)
     sfxPlayAction = Signal(str)
     stopAllSFXSignal = Signal()
+    rapPlayAction = Signal(int, int)  # (beat number, beats a minute or 0 for the beat's own tempo)
+    rapTempoAction = Signal(int)
     fadeAction = Signal(float)
     seekAction = Signal(float, str)
     _datagramReceived = Signal(bytes, str)  # (message, sender)
@@ -193,6 +197,17 @@ class OSCServer(QObject):
                 logger.warning(f"OSCServer: Missing sound fx tag list in {args}")
         elif address == OSC_SFX_STOP:
             self.stopAllSFXSignal.emit()
+        elif address == OSC_RAP_PLAY:
+            try:
+                tempo = round(float(args[1])) if len(args) > 1 else 0
+                self.rapPlayAction.emit(int(float(args[0])), tempo)
+            except (IndexError, ValueError, OverflowError):
+                logger.warning(f"OSCServer: Rap Command needs the number of a beat, then a tempo if you want one, received {args}")
+        elif address == OSC_RAP_TEMPO:
+            try:
+                self.rapTempoAction.emit(round(float(args[0])))
+            except (IndexError, ValueError, OverflowError):
+                logger.warning(f"OSCServer: Rap Tempo Command needs a number of beats a minute, received {args}")
         else:
             logger.info(f"OSCServer: Unhandled OSC address {address} with args {args}")
 
