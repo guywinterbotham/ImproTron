@@ -30,7 +30,7 @@ python_path = C:\dev\git\ImproTron\.qtcreator\venv3.12\Scripts\python.exe
 
 # python packages to install
 #packages = Nuitka==2.7.3
-packages = Nuitka==2.8.4
+packages = Nuitka==4.1.1
 
 # buildozer = for deploying Android application
 android_packages = buildozer==1.5.0,cython==0.29.33
